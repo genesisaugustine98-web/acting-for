@@ -31,7 +31,7 @@ The build record is public in this repo's commit history and in the evidence pac
 
 ## Model key choice
 
-- **No key needed by default.** The page chats through a small Cloudflare Worker proxy (`proxy/`) that holds a free Groq key as a server secret. The proxy allows only `openai/gpt-oss-120b`, caps output at 1024 tokens, caps input at 24 messages / 24,000 characters, allows one origin, and limits calls (20 a minute per visitor, 150 a minute overall). These limits are best-effort: the origin header is not authentication, and rate counts live in Workers memory, not a durable store. If the free allowance runs out, add your own key.
+- **No key needed by default.** The page chats through a small Cloudflare Worker proxy (`proxy/`) that holds a free Groq key as a server secret. The proxy allows only `openai/gpt-oss-120b`, caps output at 768 tokens, caps input at 24 messages / 24,000 characters, allows one origin, forces low reasoning effort, and limits calls (20 a minute per visitor, 150 a minute overall). These limits are best-effort: the origin header is not authentication, and rate counts live in Workers memory, not a durable store. If the free allowance runs out, add your own key.
 - **Your own key still works.** In ⚙ AI model settings, paste your own key (Groq, Google AI Studio, OpenRouter, Otari and others). The runtime then calls that provider directly, and the proxy is not used for the chat.
 - No key is written in any public file. The proxy URL is `https://acting-for-llm-proxy.koodangacore.workers.dev/v1`.
 
