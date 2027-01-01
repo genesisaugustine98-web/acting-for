@@ -5,6 +5,7 @@
 // wrappers and not in the model's instructions.
 
 import { CASE } from "./case-data.js";
+import { EXTRA_SAMPLES } from "./extra-samples.js";
 import { SAMPLES } from "./samples.js";
 import {
   generateKeyPair,
@@ -12,8 +13,10 @@ import {
   keyFingerprint,
   mandateHash,
   shortFingerprint,
+  signObject,
   splitList,
   verifyMandate,
+  verifyMandateChain,
   verifyReceiptChain,
 } from "./mandate.js";
 
@@ -54,6 +57,7 @@ export class ActingForPage {
   constructor() {
     this.case = CASE;
     this.samples = SAMPLES;
+    this.extraSamples = EXTRA_SAMPLES;
     this.checkResult = null;
     this.lastCheck = null;
     this.lastIssued = null;
@@ -155,6 +159,8 @@ export class ActingForPage {
       verdict: result.valid ? "valid" : "not_valid",
       reasons: result.reasons,
       checks: result.checks || null,
+      anchor: result.anchor || "embedded",
+      instructions: result.instructions || null,
       mandateId: result.mandateId || null,
       principal: result.principal || null,
       agent: result.agent || null,
@@ -173,6 +179,52 @@ export class ActingForPage {
       agent: this.checkResult.agent,
       scope: this.checkResult.scope,
       expires: this.checkResult.expires,
+      anchor: this.checkResult.anchor,
+      instructions: this.checkResult.instructions,
+    };
+  }
+
+  /** Check one of the newer demo samples: a delegation chain or an instruction-bound mandate. */
+  async checkExtraSample(sample) {
+    const options = { now: ActingForPage.currentTime(), revoked: this.revokedIds() };
+    let result;
+    if (sample.kind === "chain") {
+      result = await verifyMandateChain(sample.chain, options);
+    } else {
+      result = await verifyMandate(sample.mandate, {
+        ...options,
+        instructions: sample.verifyInstructions !== undefined ? sample.verifyInstructions : sample.instructions,
+        requireInstructions: true,
+      });
+    }
+    this.checkResult = {
+      label: sample.title,
+      verdict: result.valid ? "valid" : "not_valid",
+      reasons: result.reasons,
+      checks: result.checks || null,
+      anchor: result.anchor || "embedded",
+      instructions: result.instructions || null,
+      mandateId: result.mandateId || null,
+      principal: result.principal || null,
+      agent: result.agent || null,
+      scope: result.scope || null,
+      expires: result.expires || null,
+      depth: result.depth,
+    };
+    this.lastCheck = { ...this.checkResult, mandate: sample.mandate };
+    this.render();
+    return {
+      ok: true,
+      verdict: this.checkResult.verdict,
+      reasons: this.checkResult.reasons,
+      checks: this.checkResult.checks,
+      mandateId: this.checkResult.mandateId,
+      principal: this.checkResult.principal,
+      agent: this.checkResult.agent,
+      scope: this.checkResult.scope,
+      expires: this.checkResult.expires,
+      anchor: this.checkResult.anchor,
+      instructions: this.checkResult.instructions,
     };
   }
 
@@ -185,10 +237,42 @@ export class ActingForPage {
       });
     }
     const sample = this.samples.find((s) => s.id === which);
-    if (!sample) {
-      return { ok: false, reason: `No mandate is named "${which}". Use case, valid, expired or tampered.`, field: "which" };
+    if (sample) return this.checkText(sample.mandate, sample.title);
+    const extra = this.extraSamples.find((s) => s.id === which);
+    if (extra) return this.checkExtraSample(extra);
+    return {
+      ok: false,
+      reason: `No mandate is named "${which}". Use case, valid, expired, tampered, delegated, delegated-widened, instructions or instructions-drift.`,
+      field: "which",
+    };
+  }
+
+  /**
+   * Demonstrate two forgeries against the real case: a self-consistent mandate
+   * signed with a fresh key, and an edited scope with the original signature.
+   * Both look plausible; the pins and signature check reject them.
+   */
+  async forgeCase(method = "swapped-key") {
+    const { signature, ...unsigned } = JSON.parse(JSON.stringify(this.case.mandate));
+    let forged;
+    let label;
+    if (method === "tampered-scope") {
+      forged = { ...unsigned, signature };
+      forged.scope.actions = [...forged.scope.actions, "send_money"];
+      label = "Forged: scope edited after signing";
+    } else {
+      const pair = await generateKeyPair();
+      forged = {
+        ...unsigned,
+        principal: { label: "Forged principal", key: pair.publicJwk },
+      };
+      forged.signature = await signObject(forged, pair.privateJwk);
+      label = "Forged: fresh key re-signs the whole case";
     }
-    return this.checkText(sample.mandate, sample.title);
+    return this.checkText(forged, label, {
+      expectedPrincipalFingerprint: CASE_PINS.principalFingerprint,
+      expectedMandateHash: CASE_PINS.mandateHash,
+    });
   }
 
   /** Verify the real case's receipt chain in this browser. */
@@ -360,15 +444,22 @@ export class ActingForPage {
     if (this.checkResult) {
       const r = this.checkResult;
       if (r.verdict === "valid") {
-        const trust = r.checks?.expectedPrincipal
-          ? " Matches the pinned case key and mandate hash."
-          : " The key is embedded in the mandate (self-issued; trust is not independently verified).";
+        const trust = r.anchor === "pinned"
+          ? " Trust anchor: pinned to an expected key or hash."
+          : " Trust anchor: embedded in the mandate (self-issued; no external key was pinned).";
+        const instructions = r.instructions
+          ? r.instructions.status === "match"
+            ? " Instructions: match the bound hash."
+            : " Instructions: not supplied, so the drift check was skipped."
+          : "";
+        const chain = r.depth !== undefined ? ` Delegation: ${r.depth} hop(s), attenuation checked.` : "";
         set(
           "check-result",
-          `Signature valid. ${r.principal?.label ?? "Principal"} (key ${r.principal?.fingerprintShort ?? ""}) authorised ${r.agent?.label ?? "the agent"}. Actions: ${r.scope?.actions?.join(", ")}. Sites: ${r.scope?.sites?.join(", ")}. Valid until ${r.expires}.${trust}`,
+          `Signature valid. ${r.principal?.label ?? "Principal"} (key ${r.principal?.fingerprintShort ?? ""}) authorised ${r.agent?.label ?? "the agent"}. Actions: ${r.scope?.actions?.join(", ")}. Sites: ${r.scope?.sites?.join(", ")}. Valid until ${r.expires}.${trust}${instructions}${chain}`,
         );
       } else {
-        set("check-result", `Not valid. ${r.reasons.join(" ") || "A check failed."}`);
+        const anchor = r.anchor === "mismatch" ? " Trust anchor: mismatch with the pinned key or hash." : "";
+        set("check-result", `Not valid. ${r.reasons.join(" ") || "A check failed."}${anchor}`);
       }
       setClass("check-result", r.verdict === "valid" ? "status ok" : "status bad");
     } else {
@@ -418,6 +509,8 @@ export class ActingForPage {
       return this.checkNamed("valid");
     });
     on("case-verify-button", "click", () => this.verifyCaseChain());
+    on("forge-swapped-button", "click", () => this.forgeCase("swapped-key"));
+    on("forge-tampered-button", "click", () => this.forgeCase("tampered-scope"));
     const form = document.querySelector("#issue-form");
     if (form) {
       form.addEventListener("submit", (event) => {

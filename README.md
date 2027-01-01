@@ -23,7 +23,8 @@ The build record is public in this repo's commit history and in the evidence pac
 
 ## What you can do here
 
-- **Check a mandate.** Paste one, or pick a sample. Code checks the ECDSA P-256 signature, the dates, the scope and the local revocation list. The model only explains; it never decides validity.
+- **Check a mandate.** Paste one, or pick a sample (valid, expired, tampered, delegated, delegated-widened, instruction-bound, instruction-drift, or the real case). Code checks the ECDSA P-256 signature, the dates, the scope, the revocation list, trust anchors, delegation attenuation and instruction drift. Try to forge the real case with the page buttons. The model only explains; it never decides validity.
+- **Enforce at the point of action.** `js/authority.js` and `examples/tool-gateway.mjs` check one concrete request against the mandate's scope and `scope.limits` (writes, calls, payments, amount, methods), request expiry and single-use nonces.
 - **See the real case.** Koodanga Research gave its Telegraph submit agent a scoped authority: submit and withdraw rows for three intents at one site, 33 batches, no payments. The public evidence pack holds the record: **8,009 stored rows, 33 batch receipts**, and a live node snapshot (accepted count grows as the node's material check runs; the case file shows the snapshot time and counts). Verify all 33 receipt hashes in the browser.
 - **Issue a mandate.** Make a signed permission slip for an agent in your browser. The private key is made in the browser and never leaves it.
 - **Ask the assistant.** The site is an open agentic website: an `acting_for` network with a guide agent and a `receipt_clerk`, five page actions, and a partner desk on a second origin.
@@ -42,15 +43,38 @@ The build record is public in this repo's commit history and in the evidence pac
 - The case totals are a live snapshot of the node's records at `snapshotAt` in `data/case.json` (accepted = eligible + admitted). The public evidence pack shows the last snapshot published to it, so its README counts can be older. The 33 upload responses and row files that the receipts hash match the public pack.
 - The partner countersign demo is our own desk, not a Telegraph signature. Its key is a browser-local key, not a registered partner identity.
 - A self-signed key is a key identity, not a legal identity. A valid mandate shows that a key holder authorised a scope; it does not prove who holds that key in the real world. For the real case, the site and the desk also pin the case principal's key fingerprint and the mandate hash, so a swapped case file fails.
-- Revocation is kept in this browser. A full deployment would publish a signed revocation list.
+- Revocation here is kept in this browser. A full deployment would publish a signed revocation list; `verifyRevocationList` checks such a list and fails closed when freshness is required. The real case's one-time principal key is gone, so its revocation cannot be re-signed by that principal.
 
 ## Format
 
 - `acting-for/mandate` v1: id, issuedAt, notBefore, expires, principal (label + P-256 public key), agent (label, origin, network), scope (actions, sites, limits), nonce, signature.
 - `acting-for/receipt` v1: seq, mandateId, mandateHash, action, site, batchId, intent, artifact, artifactHash, responseHash, counts, prev, hash. The 33 receipts in `data/case.json` form a hash chain rooted at the published root.
 - `acting-for/ack` v1: mandateId, mandateHash, verdict, checks, at, partner (label, keyFingerprint), partnerKey, signature.
+- `acting-for/permit` v1: mandateId, mandateHash, request {action, site, argsHash, nonce, expiresAt, digest}, issuedAt, partner, partnerKey, signature. Binds a partner countersignature to one exact action.
+- `acting-for/revocations` v1: issuer (label, key, keyFingerprint), issuedAt, expiresAt, entries [{id, revokedAt, reason?}], signature.
+- Optional mandate fields: `agent.key` (delegation signer), `parent` {id, hash}, `instructionsHash` (SHA-256 of the agent's instructions).
 
-`js/mandate.js` is one dependency-free WebCrypto module: sign/verify mandates, sign/verify acknowledgements, hash and verify receipt chains.
+`js/mandate.js` is one dependency-free WebCrypto module: sign/verify mandates, verify delegated chains with strict attenuation, sign/verify acknowledgements, permits and signed revocation lists, check instruction drift, hash and verify receipt chains. `js/authority.js` adds deterministic point-of-action limits.
+
+## Proof artifacts
+
+- `SECURITY.md`: claims matrix (each claim mapped to code and vector/test) and deliberate limits.
+- `spec/canonicalization.md`: enough detail to reimplement canonical JSON, ECDSA P-256 (raw 64-byte signatures, SHA-256), hashes, trust anchors, delegation and revocation.
+- `vectors/mandate-v1.json`: 53 conformance vectors covering valid, tampered, expired, not-yet-valid, wrong scope, swapped-key forgery with and without pins, delegation widening/wrong signer/principal swap/repeat agent/depth/revocation cascade, acks, permits, revocation list freshness, instruction binding, authorization limits and canonicalisation.
+- `schemas/`: JSON Schema files for mandates, acks, receipts, permits and revocation lists.
+- `evidence/`: portable bundle of the real case, pins, samples and vectors, with `SHA-256SUMS`.
+- `js/extra-samples.js`: generated additive samples (original three remain unchanged).
+- `examples/tool-gateway.mjs`: point-of-action HTTP gateway example.
+
+Verify offline (no network, no model):
+
+```shell
+node tools/verify.mjs
+node tools/verify.mjs --bundle evidence/mandate-case-bundle.json
+node examples/tool-gateway.mjs --bundle evidence/mandate-case-bundle.json --port 8787
+```
+
+Regenerate the additive samples, vectors and bundle: `node tools/make-extras.mjs` (it never touches the real case or the three original samples).
 
 ## Run locally
 

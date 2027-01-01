@@ -161,6 +161,31 @@ class SiteTest {
     assert.equal(SAMPLES.length, 3);
   }
 
+  // 4b. The added proof samples and forgery buttons show the intended verdicts.
+  static async testProofSamplesAndForge() {
+    const valid = await ActingForPage.page.checkNamed("delegated");
+    assert.equal(valid.verdict, "valid", valid.reasons.join(" "));
+    assert.equal(valid.anchor, "embedded");
+    const widened = await ActingForPage.page.checkNamed("delegated-widened");
+    assert.equal(widened.verdict, "not_valid");
+    const instructions = await ActingForPage.page.checkNamed("instructions");
+    assert.equal(instructions.verdict, "valid", instructions.reasons.join(" "));
+    assert.equal(instructions.instructions.status, "match");
+    const drift = await ActingForPage.page.checkNamed("instructions-drift");
+    assert.equal(drift.verdict, "not_valid");
+    assert.equal(drift.instructions.status, "mismatch");
+    const swapped = await ActingForPage.page.forgeCase("swapped-key");
+    assert.equal(swapped.verdict, "not_valid");
+    assert.equal(swapped.anchor, "mismatch");
+    const tampered = await ActingForPage.page.forgeCase("tampered-scope");
+    assert.equal(tampered.verdict, "not_valid");
+    assert.ok(tampered.reasons.some((r) => r.includes("signature")));
+    document.querySelector("#forge-swapped-button").dispatch("click");
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    assert.match(document.querySelector("#check-result").textContent, /Not valid/);
+    assert.match(document.querySelector("#check-result").textContent, /pinned key/);
+  }
+
   // 5. The front agent is offered its website tools and the receipt_clerk agent.
   static async testToolTable() {
     const loaded = await SiteTest.load();
@@ -341,6 +366,7 @@ test("network is valid and keeps its grounding and partner rules", () => SiteTes
 test("metadata matches the manifest and the greeting is set", () => SiteTest.testMetadataMatches());
 test("the real case data is intact and the chain verifies", () => SiteTest.testCaseDataIsIntact());
 test("the three samples behave as labelled", () => SiteTest.testSamples());
+test("the added proof samples and forgery buttons show the intended verdicts", () => SiteTest.testProofSamplesAndForge());
 test("the tools offered to the guide and to receipt_clerk", () => SiteTest.testToolTable());
 test("front agent reads page state through a website tool", (t) => SiteTest.testReadStateAsTool(t));
 test("read tools return the code's verdict", () => SiteTest.testReadTools());

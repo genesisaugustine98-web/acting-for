@@ -24,6 +24,7 @@
     <nav aria-label="Sections">
       <a href="#case">Real case</a>
       <a href="#check">Check</a>
+      <a href="#proof">Proof</a>
       <a href="#issue">Issue</a>
       <a href="#assistant">Ask</a>
       <a href="#developers">For developers</a>
@@ -78,11 +79,50 @@
         <option value="valid">Valid sample</option>
         <option value="expired">Expired sample</option>
         <option value="tampered">Tampered sample</option>
+        <option value="delegated">Delegated (narrowed) sample</option>
+        <option value="delegated-widened">Delegated (invalid: widened) sample</option>
+        <option value="instructions">Instruction-bound sample</option>
+        <option value="instructions-drift">Instruction drift sample</option>
       </select>
       <label for="check-text">Or paste mandate JSON</label>
       <textarea id="check-text" rows="6" maxlength="100000" spellcheck="false" placeholder='{"type":"acting-for/mandate", ...}'></textarea>
       <p class="actions-row"><button id="check-button" type="button">Check it</button></p>
       <p id="check-result" role="status" class="status"></p>
+      <h3>Try to forge the real case</h3>
+      <p class="small">Both forgeries are plausible. The page pins the case key and mandate hash, so neither passes.</p>
+      <p class="actions-row">
+        <button id="forge-swapped-button" class="ghost" type="button">Re-sign the whole case with a fresh key</button>
+        <button id="forge-tampered-button" class="ghost" type="button">Edit the scope after signing</button>
+      </p>
+    </section>
+
+    <section id="proof" class="card" aria-labelledby="proof-title">
+      <h2 id="proof-title">What this proves — and what it does not</h2>
+      <div class="proof-grid">
+        <div>
+          <h3>Proven by code, offline</h3>
+          <ul>
+            <li>The mandate text was signed by the key it names, and has not changed since.</li>
+            <li>The real case matches a pinned principal fingerprint and mandate hash; a self-consistent forgery with a fresh key fails.</li>
+            <li>Actions, sites, dates, concrete limits, request expiry and single-use nonces can be enforced at the point of action.</li>
+            <li>A delegated agent can only narrow scope, limits and time; revoking a parent revokes its children.</li>
+            <li>Countersignatures bind a mandate; action permits bind one exact action, argument hash, nonce and expiry.</li>
+            <li>A stale or missing signed revocation list fails closed when freshness is required.</li>
+            <li>Receipts are hash-linked; editing, deleting or reordering one breaks the chain.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Not proven</h3>
+          <ul>
+            <li>Who holds the key in the real world. An unpinned key is labelled <em>embedded</em>, not trusted.</li>
+            <li>Freshness of revocations without a current signed list or an online status source. The historical case key is gone, so its revocation cannot be re-signed.</li>
+            <li>That the verifier's clock is correct.</li>
+            <li>That a model will ignore a prompt injection. Mandate limits what the gateway allows, not what the model believes.</li>
+            <li>Anything about the demo samples' keys: they are throwaway public test keys, not real people.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small">Read the claims matrix in <a href="https://github.com/genesisaugustine98-web/acting-for/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>.</p>
     </section>
 
     <section id="issue" class="card" aria-labelledby="issue-title">
@@ -168,7 +208,16 @@ const result = await verifyMandate(mandateJson);
           <pre><code>https://cdn.jsdelivr.net/gh/genesisaugustine98-web/acting-for@main/partner/counterparty_desk</code></pre>
         </article>
       </div>
-      <p class="small">Format: a mandate is <code>acting-for/mandate</code> v1. A receipt is <code>acting-for/receipt</code> v1 with <code>prev</code> and <code>hash</code>. An acknowledgement is <code>acting-for/ack</code> v1. Source and notes: <a href="https://github.com/genesisaugustine98-web/acting-for" target="_blank" rel="noopener">github.com/genesisaugustine98-web/acting-for</a>.</p>
+      <p class="small">Format: a mandate is <code>acting-for/mandate</code> v1. A receipt is <code>acting-for/receipt</code> v1 with <code>prev</code> and <code>hash</code>. An acknowledgement is <code>acting-for/ack</code> v1. A permit is <code>acting-for/permit</code> v1; a revocation list is <code>acting-for/revocations</code> v1. Source and notes: <a href="https://github.com/genesisaugustine98-web/acting-for" target="_blank" rel="noopener">github.com/genesisaugustine98-web/acting-for</a>.</p>
+      <p class="small">
+        Verify without trusting this site:
+        <a href="https://github.com/genesisaugustine98-web/acting-for/blob/main/spec/canonicalization.md" target="_blank" rel="noopener">canonicalisation spec</a> ·
+        <a href="https://github.com/genesisaugustine98-web/acting-for/tree/main/vectors" target="_blank" rel="noopener">conformance vectors</a> ·
+        <a href="https://github.com/genesisaugustine98-web/acting-for/tree/main/schemas" target="_blank" rel="noopener">JSON Schemas</a> ·
+        <a href="https://github.com/genesisaugustine98-web/acting-for/tree/main/evidence" target="_blank" rel="noopener">evidence bundle</a> ·
+        <a href="https://github.com/genesisaugustine98-web/acting-for/blob/main/examples/tool-gateway.mjs" target="_blank" rel="noopener">point-of-action gateway</a>.
+        From the repo: <code>node tools/verify.mjs --bundle evidence/mandate-case-bundle.json</code>.
+      </p>
     </section>
   </main>
 
