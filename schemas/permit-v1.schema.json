@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesisaugustine98-web.github.io/acting-for/schemas/permit-v1.schema.json",
+  "title": "Mandate action permit v1",
+  "type": "object",
+  "required": [
+    "type",
+    "version",
+    "mandateId",
+    "mandateHash",
+    "request",
+    "issuedAt",
+    "partner",
+    "signature",
+    "partnerKey"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "acting-for/permit"
+    },
+    "version": {
+      "const": 1
+    },
+    "mandateId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mandateHash": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "action",
+        "site",
+        "argsHash",
+        "nonce",
+        "expiresAt",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "site": {
+          "type": "string",
+          "format": "uri"
+        },
+        "argsHash": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        },
+        "nonce": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        }
+      }
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "partner": {
+      "type": "object",
+      "required": [
+        "label",
+        "keyFingerprint"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "keyFingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1
+    },
+    "partnerKey": {
+      "type": "object",
+      "required": [
+        "kty",
+        "crv",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kty": {
+          "const": "EC"
+        },
+        "crv": {
+          "const": "P-256"
+        },
+        "x": {
+          "type": "string",
+          "minLength": 1
+        },
+        "y": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

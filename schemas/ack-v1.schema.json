@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesisaugustine98-web.github.io/acting-for/schemas/ack-v1.schema.json",
+  "title": "Mandate acknowledgement v1",
+  "type": "object",
+  "required": [
+    "type",
+    "version",
+    "mandateId",
+    "mandateHash",
+    "verdict",
+    "checks",
+    "at",
+    "partner",
+    "signature",
+    "partnerKey"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "acting-for/ack"
+    },
+    "version": {
+      "const": 1
+    },
+    "mandateId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mandateHash": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "verdict": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "object"
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "partner": {
+      "type": "object",
+      "required": [
+        "label",
+        "keyFingerprint"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "keyFingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 1
+    },
+    "partnerKey": {
+      "type": "object",
+      "required": [
+        "kty",
+        "crv",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kty": {
+          "const": "EC"
+        },
+        "crv": {
+          "const": "P-256"
+        },
+        "x": {
+          "type": "string",
+          "minLength": 1
+        },
+        "y": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genesisaugustine98-web.github.io/acting-for/schemas/receipt-v1.schema.json",
+  "title": "Mandate receipt v1",
+  "type": "object",
+  "required": [
+    "type",
+    "version",
+    "seq",
+    "mandateId",
+    "mandateHash",
+    "action",
+    "site",
+    "prev",
+    "hash"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "type": {
+      "const": "acting-for/receipt"
+    },
+    "version": {
+      "const": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mandateId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mandateHash": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site": {
+      "type": "string",
+      "format": "uri"
+    },
+    "prev": {
+      "type": "string",
+      "pattern": "^(genesis|[0-9a-fA-F]{64})$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    }
+  }
+}

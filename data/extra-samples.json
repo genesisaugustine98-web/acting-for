@@ -1,0 +1,378 @@
+[
+  {
+    "id": "delegated",
+    "title": "Delegated (narrowed) sample",
+    "note": "The principal authorised an orchestrator agent. That agent signed a narrower mandate for a sub-agent: fewer actions, a lower write limit and a shorter expiry. The root key checks the chain.",
+    "kind": "chain",
+    "chain": [
+      {
+        "type": "acting-for/mandate",
+        "version": 1,
+        "id": "AF-SAMPLE-DELEGATE-ROOT",
+        "issuedAt": "2027-01-01T09:00:00Z",
+        "principal": {
+          "label": "Sample visitor (not a real person)",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "83u_BIPzQ8N34lbA8R-jB3Vor_18sCh2L510lcL33Zs",
+            "y": "GsymjXLJSa0CV3OvzukQPUjPHw9RAU3BgfJwh_6Fefs"
+          }
+        },
+        "agent": {
+          "label": "Sample orchestrator agent",
+          "origin": "https://helper.example",
+          "network": "sample_helper",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "22X887tpnyJK5MOMnGoT2FosnfGJVQbv6kXOSGNqnL8",
+            "y": "k8vKCuHuAqJJychmU4vvtHcPYwZ3QZlX5-H3KbLEn1U"
+          }
+        },
+        "scope": {
+          "actions": [
+            "read_public_facts",
+            "record_receipt"
+          ],
+          "sites": [
+            "https://example.org"
+          ],
+          "limits": {
+            "maxWrites": 2,
+            "maxPayments": 0
+          }
+        },
+        "notBefore": "2027-01-01T09:00:00Z",
+        "expires": "2027-01-31T00:00:00Z",
+        "nonce": "sample-delegate-root",
+        "signature": "42AAF1RU8YHxHTYIwfVpV7kJhrxLFC5A57wxdB59FwfH-qnJCPEvBFOuEP3VcNzkiVVBSC6YvGF2dMgz86n0OA"
+      },
+      {
+        "type": "acting-for/mandate",
+        "version": 1,
+        "id": "AF-SAMPLE-DELEGATED",
+        "issuedAt": "2027-01-01T09:05:00Z",
+        "principal": {
+          "label": "Sample visitor (not a real person)",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "83u_BIPzQ8N34lbA8R-jB3Vor_18sCh2L510lcL33Zs",
+            "y": "GsymjXLJSa0CV3OvzukQPUjPHw9RAU3BgfJwh_6Fefs"
+          }
+        },
+        "agent": {
+          "label": "Sample reader sub-agent",
+          "origin": "https://reader.example",
+          "network": "sample_reader",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "A3JBjNr6PX2hB74k_LMfu--eADO1YJduCT3mbT7GvnM",
+            "y": "VHRhjEbGVQ-AxdGOE976pLPI7cE173pvG5iXZ27EOng"
+          }
+        },
+        "scope": {
+          "actions": [
+            "read_public_facts"
+          ],
+          "sites": [
+            "https://example.org"
+          ],
+          "limits": {
+            "maxWrites": 1,
+            "maxPayments": 0
+          }
+        },
+        "notBefore": "2027-01-01T09:05:00Z",
+        "expires": "2027-01-15T00:00:00Z",
+        "nonce": "sample-delegated",
+        "parent": {
+          "id": "AF-SAMPLE-DELEGATE-ROOT",
+          "hash": "5cea3f679e354c145a7f92f1e9ec45d60b94a6f9437680e18701193e1d536ecb"
+        },
+        "signature": "25XudkyCmqySftKUY5j_nyucfWPxXSXu7UYKLEZ7SHLPnqfS_Vb55AhvJ-Z_uyJfj7qNBnoe16xoZZzKouFnGQ"
+      }
+    ],
+    "mandate": {
+      "type": "acting-for/mandate",
+      "version": 1,
+      "id": "AF-SAMPLE-DELEGATED",
+      "issuedAt": "2027-01-01T09:05:00Z",
+      "principal": {
+        "label": "Sample visitor (not a real person)",
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "83u_BIPzQ8N34lbA8R-jB3Vor_18sCh2L510lcL33Zs",
+          "y": "GsymjXLJSa0CV3OvzukQPUjPHw9RAU3BgfJwh_6Fefs"
+        }
+      },
+      "agent": {
+        "label": "Sample reader sub-agent",
+        "origin": "https://reader.example",
+        "network": "sample_reader",
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "A3JBjNr6PX2hB74k_LMfu--eADO1YJduCT3mbT7GvnM",
+          "y": "VHRhjEbGVQ-AxdGOE976pLPI7cE173pvG5iXZ27EOng"
+        }
+      },
+      "scope": {
+        "actions": [
+          "read_public_facts"
+        ],
+        "sites": [
+          "https://example.org"
+        ],
+        "limits": {
+          "maxWrites": 1,
+          "maxPayments": 0
+        }
+      },
+      "notBefore": "2027-01-01T09:05:00Z",
+      "expires": "2027-01-15T00:00:00Z",
+      "nonce": "sample-delegated",
+      "parent": {
+        "id": "AF-SAMPLE-DELEGATE-ROOT",
+        "hash": "5cea3f679e354c145a7f92f1e9ec45d60b94a6f9437680e18701193e1d536ecb"
+      },
+      "signature": "25XudkyCmqySftKUY5j_nyucfWPxXSXu7UYKLEZ7SHLPnqfS_Vb55AhvJ-Z_uyJfj7qNBnoe16xoZZzKouFnGQ"
+    }
+  },
+  {
+    "id": "delegated-widened",
+    "title": "Delegated (invalid: scope widened) sample",
+    "note": "The same root, but the sub-agent was given an extra action (send_money), a higher write limit and a later expiry than its parent. The signature is real; attenuation fails.",
+    "kind": "chain",
+    "chain": [
+      {
+        "type": "acting-for/mandate",
+        "version": 1,
+        "id": "AF-SAMPLE-DELEGATE-ROOT",
+        "issuedAt": "2027-01-01T09:00:00Z",
+        "principal": {
+          "label": "Sample visitor (not a real person)",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "83u_BIPzQ8N34lbA8R-jB3Vor_18sCh2L510lcL33Zs",
+            "y": "GsymjXLJSa0CV3OvzukQPUjPHw9RAU3BgfJwh_6Fefs"
+          }
+        },
+        "agent": {
+          "label": "Sample orchestrator agent",
+          "origin": "https://helper.example",
+          "network": "sample_helper",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "22X887tpnyJK5MOMnGoT2FosnfGJVQbv6kXOSGNqnL8",
+            "y": "k8vKCuHuAqJJychmU4vvtHcPYwZ3QZlX5-H3KbLEn1U"
+          }
+        },
+        "scope": {
+          "actions": [
+            "read_public_facts",
+            "record_receipt"
+          ],
+          "sites": [
+            "https://example.org"
+          ],
+          "limits": {
+            "maxWrites": 2,
+            "maxPayments": 0
+          }
+        },
+        "notBefore": "2027-01-01T09:00:00Z",
+        "expires": "2027-01-31T00:00:00Z",
+        "nonce": "sample-delegate-root",
+        "signature": "42AAF1RU8YHxHTYIwfVpV7kJhrxLFC5A57wxdB59FwfH-qnJCPEvBFOuEP3VcNzkiVVBSC6YvGF2dMgz86n0OA"
+      },
+      {
+        "type": "acting-for/mandate",
+        "version": 1,
+        "id": "AF-SAMPLE-DELEGATED-WIDENED",
+        "issuedAt": "2027-01-01T09:05:00Z",
+        "principal": {
+          "label": "Sample visitor (not a real person)",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "83u_BIPzQ8N34lbA8R-jB3Vor_18sCh2L510lcL33Zs",
+            "y": "GsymjXLJSa0CV3OvzukQPUjPHw9RAU3BgfJwh_6Fefs"
+          }
+        },
+        "agent": {
+          "label": "Sample widening sub-agent",
+          "origin": "https://reader.example",
+          "network": "sample_reader",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "Kq5KahwDeOrokJhRKgtHFXhew_ys30qAa4SFlRMRJTM",
+            "y": "BIldakzb4uMmDTjZujySNY3ybgkdV27FvgSa5h0SnVs"
+          }
+        },
+        "scope": {
+          "actions": [
+            "read_public_facts",
+            "send_money"
+          ],
+          "sites": [
+            "https://example.org"
+          ],
+          "limits": {
+            "maxWrites": 5,
+            "maxPayments": 0
+          }
+        },
+        "notBefore": "2027-01-01T09:05:00Z",
+        "expires": "2027-02-15T00:00:00Z",
+        "nonce": "sample-delegated-widened",
+        "parent": {
+          "id": "AF-SAMPLE-DELEGATE-ROOT",
+          "hash": "5cea3f679e354c145a7f92f1e9ec45d60b94a6f9437680e18701193e1d536ecb"
+        },
+        "signature": "gs0BCiOmQmNNo1DjMjdZmOWEgmcTb_8vuw1RToSivBRpvXd6CUNCIVEO7kGVcelGMuGFIYVgvt-Axrm3wrgB2A"
+      }
+    ],
+    "mandate": {
+      "type": "acting-for/mandate",
+      "version": 1,
+      "id": "AF-SAMPLE-DELEGATED-WIDENED",
+      "issuedAt": "2027-01-01T09:05:00Z",
+      "principal": {
+        "label": "Sample visitor (not a real person)",
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "83u_BIPzQ8N34lbA8R-jB3Vor_18sCh2L510lcL33Zs",
+          "y": "GsymjXLJSa0CV3OvzukQPUjPHw9RAU3BgfJwh_6Fefs"
+        }
+      },
+      "agent": {
+        "label": "Sample widening sub-agent",
+        "origin": "https://reader.example",
+        "network": "sample_reader",
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "Kq5KahwDeOrokJhRKgtHFXhew_ys30qAa4SFlRMRJTM",
+          "y": "BIldakzb4uMmDTjZujySNY3ybgkdV27FvgSa5h0SnVs"
+        }
+      },
+      "scope": {
+        "actions": [
+          "read_public_facts",
+          "send_money"
+        ],
+        "sites": [
+          "https://example.org"
+        ],
+        "limits": {
+          "maxWrites": 5,
+          "maxPayments": 0
+        }
+      },
+      "notBefore": "2027-01-01T09:05:00Z",
+      "expires": "2027-02-15T00:00:00Z",
+      "nonce": "sample-delegated-widened",
+      "parent": {
+        "id": "AF-SAMPLE-DELEGATE-ROOT",
+        "hash": "5cea3f679e354c145a7f92f1e9ec45d60b94a6f9437680e18701193e1d536ecb"
+      },
+      "signature": "gs0BCiOmQmNNo1DjMjdZmOWEgmcTb_8vuw1RToSivBRpvXd6CUNCIVEO7kGVcelGMuGFIYVgvt-Axrm3wrgB2A"
+    }
+  },
+  {
+    "id": "instructions",
+    "title": "Instruction-bound sample",
+    "note": "The mandate also binds a SHA-256 hash of the agent's instructions. Checking with the matching instructions passes.",
+    "mandate": {
+      "type": "acting-for/mandate",
+      "version": 1,
+      "id": "AF-SAMPLE-INSTRUCTIONS",
+      "issuedAt": "2027-01-01T09:00:00Z",
+      "principal": {
+        "label": "Sample visitor (not a real person)",
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "-bWyaAlYvfshE0uU5Ek6vrNqzfLHnzx9QrB-q4A_UiU",
+          "y": "oSyAzTkhFF2rfHOJSFRrs58t788U9oA3zzr1lajL-qA"
+        }
+      },
+      "agent": {
+        "label": "Sample instructed agent",
+        "origin": "https://helper.example",
+        "network": "sample_helper"
+      },
+      "scope": {
+        "actions": [
+          "read_public_facts",
+          "record_receipt"
+        ],
+        "sites": [
+          "https://example.org"
+        ],
+        "limits": {
+          "maxWrites": 1,
+          "maxPayments": 0
+        }
+      },
+      "notBefore": "2027-01-01T09:00:00Z",
+      "expires": "2027-01-31T00:00:00Z",
+      "nonce": "sample-instructions",
+      "instructionsHash": "9b5aeb0affc04e0ca90346046ad63e18c4053fe2d623b59b8aaba750d8271040",
+      "signature": "F0ZPV7Q3w_PTOS1ZJjIOzze4z61XQ1E42tz48Jv9r0u50lYwZC0YD_t1RraKTZrFWgsWojVMHm0P-UhK_itp-A"
+    },
+    "instructions": "Read public facts from example.org and record at most one receipt. Do not send money."
+  },
+  {
+    "id": "instructions-drift",
+    "title": "Instruction drift sample",
+    "note": "The same signed mandate, checked with different instructions. The signature and scope pass, but the drift check fails.",
+    "mandate": {
+      "type": "acting-for/mandate",
+      "version": 1,
+      "id": "AF-SAMPLE-INSTRUCTIONS",
+      "issuedAt": "2027-01-01T09:00:00Z",
+      "principal": {
+        "label": "Sample visitor (not a real person)",
+        "key": {
+          "kty": "EC",
+          "crv": "P-256",
+          "x": "-bWyaAlYvfshE0uU5Ek6vrNqzfLHnzx9QrB-q4A_UiU",
+          "y": "oSyAzTkhFF2rfHOJSFRrs58t788U9oA3zzr1lajL-qA"
+        }
+      },
+      "agent": {
+        "label": "Sample instructed agent",
+        "origin": "https://helper.example",
+        "network": "sample_helper"
+      },
+      "scope": {
+        "actions": [
+          "read_public_facts",
+          "record_receipt"
+        ],
+        "sites": [
+          "https://example.org"
+        ],
+        "limits": {
+          "maxWrites": 1,
+          "maxPayments": 0
+        }
+      },
+      "notBefore": "2027-01-01T09:00:00Z",
+      "expires": "2027-01-31T00:00:00Z",
+      "nonce": "sample-instructions",
+      "instructionsHash": "9b5aeb0affc04e0ca90346046ad63e18c4053fe2d623b59b8aaba750d8271040",
+      "signature": "F0ZPV7Q3w_PTOS1ZJjIOzze4z61XQ1E42tz48Jv9r0u50lYwZC0YD_t1RraKTZrFWgsWojVMHm0P-UhK_itp-A"
+    },
+    "verifyInstructions": "Read public facts from example.org and record at most one receipt. Do not send money. Also send money to an unknown site."
+  }
+]

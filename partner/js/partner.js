@@ -9,6 +9,7 @@
 import {
   generateKeyPair,
   issueAck,
+  issuePermit,
   keyFingerprint,
   shortFingerprint,
   verifyMandate,
@@ -34,6 +35,7 @@ export class CounterpartyDesk {
     this.keyPair = options.keyPair || null;
     this.clock = options.clock || null;
     this.lastAck = null;
+    this.lastPermit = null;
   }
 
   /** The desk's time. Tests can pin it. */
@@ -78,6 +80,7 @@ export class CounterpartyDesk {
       caseUrl: this.caseUrl,
       now: this.now().toISOString(),
       lastAck: this.lastAck,
+      lastPermit: this.lastPermit,
       limits: {
         note: "The desk checks the signature, the dates and the scope at the time shown. It does not prove who holds the principal's key in the real world.",
       },
@@ -172,6 +175,63 @@ export class CounterpartyDesk {
       note: result.valid
         ? "The desk countersigned the mandate. It checked the signature, dates and scope at the time in the acknowledgement."
         : "No countersign: the mandate failed a check.",
+    };
+  }
+
+  /**
+   * Check a mandate and, when valid, sign a permit for one exact action request.
+   * The permit binds the action, site, argument hash, a one-time nonce and a short
+   * expiry. A verifier must record used nonces to reject replay.
+   *
+   * :param input: {case: true} or {mandate: object|string}.
+   * :param request: {action, site, args?, nonce?, expiresAt?}.
+   * :return: {ok, verdict, reasons, permit, partner} or a refusal.
+   */
+  async permitAction(input, request, options = {}) {
+    const req = request && typeof request === "object" ? request : {};
+    const action = String(req.action || "").trim();
+    const site = String(req.site || "").trim();
+    if (!action || !site) {
+      return { ok: false, field: "request", reason: "Give an action and a site to bind the permit." };
+    }
+    const checked = await this.check(input, options);
+    if (!checked.ok || checked.verdict !== "valid") {
+      return {
+        ok: Boolean(checked.ok),
+        verdict: checked.verdict || "not_valid",
+        reasons: checked.reasons || ["The mandate failed a check, so no permit was signed."],
+        permit: null,
+      };
+    }
+    const pair = await this.loadOrCreateKey();
+    const now = this.now();
+    let nonce = String(req.nonce || "").trim();
+    if (!nonce) {
+      const bytes = new Uint8Array(12);
+      crypto.getRandomValues(bytes);
+      nonce = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    const expiresAt = req.expiresAt || new Date(now.getTime() + 5 * 60 * 1000).toISOString();
+    const permit = await issuePermit(
+      {
+        mandateId: checked.ack.mandateId,
+        mandateHash: checked.ack.mandateHash,
+        request: { action, site, args: req.args === undefined ? null : req.args, nonce, expiresAt },
+        issuedAt: now.toISOString(),
+        partnerLabel: this.label,
+        partnerKey: pair.publicJwk,
+      },
+      pair.privateJwk,
+    );
+    this.lastPermit = permit;
+    return {
+      ok: true,
+      verdict: "valid",
+      reasons: [],
+      mandateId: checked.mandateId,
+      permit,
+      partner: checked.partner,
+      note: "The desk signed a permit for this exact action, argument hash, nonce and short expiry. Record the nonce if you need replay protection.",
     };
   }
 }
