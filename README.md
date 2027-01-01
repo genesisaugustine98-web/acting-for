@@ -6,6 +6,17 @@ A website's assistant can act for you at another site. Today the other site gets
 
 Live site: <https://genesisaugustine98-web.github.io/acting-for/>
 
+## Who built this
+
+Acting For was built by **Genesis Koodanga Augustine**, founder of **Genesis Universal Solutions**, from Zing LGA, Taraba State, Nigeria.
+
+- GitHub: <https://github.com/genesisaugustine98-web>
+- LinkedIn: <https://www.linkedin.com/in/genesis-augustine-5057b5439>
+- Blog: <https://agkoodanga.wordpress.com>
+- Other project: <https://13-50-108-254.sslip.io/>
+
+The build record is public in this repo's commit history and in the evidence pack below.
+
 ## What you can do here
 
 - **Check a mandate.** Paste one, or pick a sample. Code checks the ECDSA P-256 signature, the dates, the scope and the local revocation list. The model only explains; it never decides validity.
