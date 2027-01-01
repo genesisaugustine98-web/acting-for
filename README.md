@@ -14,6 +14,12 @@ Live site: <https://genesisaugustine98-web.github.io/acting-for/>
 - **Ask the assistant.** The site is an open agentic website: an `acting_for` network with a guide agent and a `receipt_clerk`, five page actions, and a partner desk on a second origin.
 - **See the two-sided case.** The **Koodanga Counterparty Desk** (`partner/`) checks the same mandate with its own code and signs an acknowledgement (a countersign) with its own key. Its page is on GitHub Pages; its callable network file and shared read come from a second origin (jsDelivr).
 
+## Model key choice
+
+- **No key needed by default.** The page chats through a small Cloudflare Worker proxy (`proxy/`) that holds a free Groq key as a server secret. The proxy allows only `openai/gpt-oss-120b`, caps output at 1024 tokens, and limits calls (20 a minute per visitor, 200 a minute overall).
+- **Your own key still works.** In ⚙ AI model settings, paste your own key (Groq, Google AI Studio, OpenRouter, Otari and others). The runtime then calls that provider directly, and the proxy is not used for the chat.
+- No key is written in any public file. The proxy URL is `https://acting-for-llm-proxy.koodangacore.workers.dev/v1`.
+
 ## The real case: honest limits
 
 - The case mandate `AF-2027-01-01-001` was signed on 1 Jan 2027 and is valid to 31 Jan 2027. The receipts are the agent's real batch uploads from 31 Dec – 1 Jan, as recorded in the evidence pack. The accepted count in the case file is a live snapshot and grows as the node's material check runs.
