@@ -20,6 +20,12 @@ import {
 const STORAGE_KEY = "acting-for:v1";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+/** Pinned identity of the real case: a tampered case file with a swapped key fails. */
+export const CASE_PINS = {
+  principalFingerprint: "31f73f4667677a979196a62c10cd19f806404436a27994768f71ef4b8c5392a0",
+  mandateHash: "533e87de1afdeea147eb8ee6c000f1621d0775015c6c6877a624e6ad703b0e1a",
+};
+
 function isHttpUrl(text) {
   try {
     const url = new URL(text);
@@ -138,10 +144,11 @@ export class ActingForPage {
   }
 
   /** Check one mandate given as an object or JSON text. Never throws on bad input. */
-  async checkText(input, label = "") {
+  async checkText(input, label = "", pins = {}) {
     const result = await verifyMandate(input, {
       now: ActingForPage.currentTime(),
       revoked: this.revokedIds(),
+      ...pins,
     });
     this.checkResult = {
       label,
@@ -172,7 +179,10 @@ export class ActingForPage {
   /** Check one of the named mandates: the real case, or a sample. */
   async checkNamed(which) {
     if (which === "case") {
-      return this.checkText(this.case.mandate, "Real case mandate");
+      return this.checkText(this.case.mandate, "Real case mandate", {
+        expectedPrincipalFingerprint: CASE_PINS.principalFingerprint,
+        expectedMandateHash: CASE_PINS.mandateHash,
+      });
     }
     const sample = this.samples.find((s) => s.id === which);
     if (!sample) {
@@ -349,9 +359,12 @@ export class ActingForPage {
     if (this.checkResult) {
       const r = this.checkResult;
       if (r.verdict === "valid") {
+        const trust = r.checks?.expectedPrincipal
+          ? " Matches the pinned case key and mandate hash."
+          : " The key is embedded in the mandate (self-issued; trust is not independently verified).";
         set(
           "check-result",
-          `Valid. ${r.principal?.label ?? "Principal"} (key ${r.principal?.fingerprintShort ?? ""}) authorised ${r.agent?.label ?? "the agent"}. Actions: ${r.scope?.actions?.join(", ")}. Sites: ${r.scope?.sites?.join(", ")}. Valid until ${r.expires}.`,
+          `Signature valid. ${r.principal?.label ?? "Principal"} (key ${r.principal?.fingerprintShort ?? ""}) authorised ${r.agent?.label ?? "the agent"}. Actions: ${r.scope?.actions?.join(", ")}. Sites: ${r.scope?.sites?.join(", ")}. Valid until ${r.expires}.${trust}`,
         );
       } else {
         set("check-result", `Not valid. ${r.reasons.join(" ") || "A check failed."}`);

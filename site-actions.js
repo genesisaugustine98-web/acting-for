@@ -38,7 +38,7 @@ class SiteActions {
     return {
       name: "check_mandate",
       description:
-        "Check a mandate with code: the ECDSA signature, the dates, the scope and the local revocation list. Changes nothing. Use which for a named mandate (case = the real Koodanga Research mandate, valid / expired / tampered = the three samples), or pass mandate JSON text to check one the visitor gave. Returns verdict (valid or not_valid), plain reasons, checks, and the principal, agent and scope when readable.",
+        "Check a mandate with code: the ECDSA signature, the dates, the scope and the local revocation list. Changes nothing. Use which for a named mandate (case = the real Koodanga Research mandate, checked against its pinned key and hash; valid / expired / tampered = the three samples), or pass mandate JSON text to check one the visitor gave. Returns verdict (valid or not_valid), plain reasons, checks, and the principal, agent and scope when readable.",
       effect: "read",
       inputSchema: {
         type: "object",

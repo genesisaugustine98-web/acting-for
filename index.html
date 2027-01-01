@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://acting-for-llm-proxy.koodangacore.workers.dev https://genesisaugustine98-web.github.io https://cdn.jsdelivr.net https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai https://api.openai.com https://api.anthropic.com https://api.otari.ai https://eu.api.otari.ai https://tiktoken.pages.dev; frame-src 'self' https://cdn.jsdelivr.net; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Mandate — who does this agent act for?</title>
   <meta name="description" content="A signed mandate and a checkable receipt for agents that act for people. Check a mandate, see a real 8,009-row operation, or issue your own.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -78,7 +80,7 @@
         <option value="tampered">Tampered sample</option>
       </select>
       <label for="check-text">Or paste mandate JSON</label>
-      <textarea id="check-text" rows="6" spellcheck="false" placeholder='{"type":"acting-for/mandate", ...}'></textarea>
+      <textarea id="check-text" rows="6" maxlength="100000" spellcheck="false" placeholder='{"type":"acting-for/mandate", ...}'></textarea>
       <p class="actions-row"><button id="check-button" type="button">Check it</button></p>
       <p id="check-result" role="status" class="status"></p>
     </section>

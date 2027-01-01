@@ -31,7 +31,7 @@ The build record is public in this repo's commit history and in the evidence pac
 
 ## Model key choice
 
-- **No key needed by default.** The page chats through a small Cloudflare Worker proxy (`proxy/`) that holds a free Groq key as a server secret. The proxy allows only `openai/gpt-oss-120b`, caps output at 1024 tokens, and limits calls (20 a minute per visitor, 200 a minute overall).
+- **No key needed by default.** The page chats through a small Cloudflare Worker proxy (`proxy/`) that holds a free Groq key as a server secret. The proxy allows only `openai/gpt-oss-120b`, caps output at 1024 tokens, caps input at 24 messages / 24,000 characters, allows one origin, and limits calls (20 a minute per visitor, 150 a minute overall). These limits are best-effort: the origin header is not authentication, and rate counts live in Workers memory, not a durable store. If the free allowance runs out, add your own key.
 - **Your own key still works.** In ⚙ AI model settings, paste your own key (Groq, Google AI Studio, OpenRouter, Otari and others). The runtime then calls that provider directly, and the proxy is not used for the chat.
 - No key is written in any public file. The proxy URL is `https://acting-for-llm-proxy.koodangacore.workers.dev/v1`.
 
@@ -41,7 +41,7 @@ The build record is public in this repo's commit history and in the evidence pac
 - **The Telegraph node did not co-sign.** Its records are the agent's own submission records.
 - The case totals are a live snapshot of the node's records at `snapshotAt` in `data/case.json` (accepted = eligible + admitted). The public evidence pack shows the last snapshot published to it, so its README counts can be older. The 33 upload responses and row files that the receipts hash match the public pack.
 - The partner countersign demo is our own desk, not a Telegraph signature. Its key is a browser-local key, not a registered partner identity.
-- A self-signed key is a key identity, not a legal identity. A valid mandate shows that a key holder authorised a scope; it does not prove who holds that key in the real world.
+- A self-signed key is a key identity, not a legal identity. A valid mandate shows that a key holder authorised a scope; it does not prove who holds that key in the real world. For the real case, the site and the desk also pin the case principal's key fingerprint and the mandate hash, so a swapped case file fails.
 - Revocation is kept in this browser. A full deployment would publish a signed revocation list.
 
 ## Format

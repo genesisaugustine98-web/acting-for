@@ -17,6 +17,11 @@ import {
 export const PARTNER_LABEL = "Koodanga Counterparty Desk";
 export const DEFAULT_CASE_URL = "https://genesisaugustine98-web.github.io/acting-for/data/case.json";
 export const KEY_STORE = "acting-for-partner:key-v1";
+/** Pinned identity of the real case, so a swapped case file cannot pass as the case. */
+export const CASE_PINS = {
+  principalFingerprint: "31f73f4667677a979196a62c10cd19f806404436a27994768f71ef4b8c5392a0",
+  mandateHash: "533e87de1afdeea147eb8ee6c000f1621d0775015c6c6877a624e6ad703b0e1a",
+};
 
 export class CounterpartyDesk {
   /**
@@ -117,9 +122,15 @@ export class CounterpartyDesk {
     if (mandate === undefined || mandate === null || mandate === "") {
       return { ok: false, field: "mandate", verdict: "error", reasons: ["Give case: true or a mandate to check."] };
     }
+    const pins = input?.case
+      ? {
+          expectedPrincipalFingerprint: CASE_PINS.principalFingerprint,
+          expectedMandateHash: CASE_PINS.mandateHash,
+        }
+      : {};
     let result;
     try {
-      result = await verifyMandate(mandate, { now: this.now(), revoked: options.revoked || [] });
+      result = await verifyMandate(mandate, { now: this.now(), revoked: options.revoked || [], ...pins });
     } catch (error) {
       return { ok: true, verdict: "not_valid", reasons: [String(error?.message || error)], ack: null };
     }

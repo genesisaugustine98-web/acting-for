@@ -17,7 +17,10 @@ function showResult(result) {
     return;
   }
   if (result.verdict === "valid") {
-    status.textContent = `Valid. ${result.principal?.label ?? "The principal"} authorised ${result.agent?.label ?? "the agent"}. The desk countersigned mandate ${result.mandateId}.`;
+    const trust = result.checks?.expectedPrincipal
+      ? " The case file matches the pinned case key and mandate hash."
+      : " The key is embedded in the mandate (self-issued).";
+    status.textContent = `Signature valid. ${result.principal?.label ?? "The principal"} authorised ${result.agent?.label ?? "the agent"}. The desk countersigned mandate ${result.mandateId}.${trust}`;
     status.className = "status ok";
     ackBox.value = JSON.stringify(result.ack, null, 2);
   } else {

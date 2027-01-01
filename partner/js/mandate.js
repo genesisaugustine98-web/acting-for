@@ -10,6 +10,7 @@
 export const TYPE_MANDATE = "acting-for/mandate";
 export const TYPE_ACK = "acting-for/ack";
 export const VERSION = 1;
+export const MAX_MANDATE_TEXT = 100000;
 
 const ECDSA = { name: "ECDSA", namedCurve: "P-256" };
 const enc = new TextEncoder();
@@ -186,14 +187,22 @@ function structureReasons(mandate) {
  * Verify a mandate against the current time, an optional revocation list and an
  * optional request (an action and a site).
  *
+ * Verification proves the signature matches the public key carried inside the
+ * mandate. That key is self-issued unless the caller also pins an expected
+ * fingerprint or mandate hash.
+ *
  * :param input: A mandate object, or its JSON text.
- * :param options: {now, revoked: [ids], request: {action, site}}.
+ * :param options: {now, revoked: [ids], request: {action, site},
+ *   expectedPrincipalFingerprint, expectedMandateHash}.
  * :return: A plain result. valid is true only when every check passes.
  */
 export async function verifyMandate(input, options = {}) {
   let mandate = input;
   const reasons = [];
   if (typeof input === "string") {
+    if (input.length > MAX_MANDATE_TEXT) {
+      return { valid: false, reasons: ["The mandate text is too long."], checks: { structure: false }, mandateId: null };
+    }
     try {
       mandate = JSON.parse(input);
     } catch {
@@ -237,6 +246,16 @@ export async function verifyMandate(input, options = {}) {
 
   const fingerprint = await keyFingerprint(mandate.principal.key);
   const hash = await mandateHash(mandate);
+
+  if (options.expectedPrincipalFingerprint) {
+    checks.expectedPrincipal = fingerprint === String(options.expectedPrincipalFingerprint).toLowerCase();
+    if (!checks.expectedPrincipal) reasons.push("The principal key does not match the pinned key.");
+  }
+  if (options.expectedMandateHash) {
+    checks.expectedHash = hash === String(options.expectedMandateHash).toLowerCase();
+    if (!checks.expectedHash) reasons.push("The mandate hash does not match the pinned mandate.");
+  }
+
   const valid = Object.values(checks).every(Boolean);
   return {
     valid,
@@ -291,6 +310,12 @@ export async function verifyAck(ack, options = {}) {
   if (ack.partner?.keyFingerprint) {
     const actual = await keyFingerprint(partnerKey);
     if (actual !== ack.partner.keyFingerprint) reasons.push("The partner key fingerprint does not match the key.");
+  }
+  if (options.expectedPartnerFingerprint) {
+    const actualFingerprint = await keyFingerprint(partnerKey);
+    if (actualFingerprint !== String(options.expectedPartnerFingerprint).toLowerCase()) {
+      reasons.push("The partner key does not match the pinned key.");
+    }
   }
   const ok = await verifyObject(unsigned, signature, partnerKey);
   if (!ok) reasons.push("The partner signature does not match the acknowledgement.");
