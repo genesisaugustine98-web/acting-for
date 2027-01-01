@@ -152,6 +152,7 @@ function structureReasons(mandate) {
   if (mandate.type !== TYPE_MANDATE) reasons.push("This is not an Acting For mandate (type must be acting-for/mandate).");
   if (mandate.version !== VERSION) reasons.push(`Unsupported mandate version: ${JSON.stringify(mandate.version)}.`);
   if (typeof mandate.id !== "string" || !mandate.id.trim()) reasons.push("The mandate has no id.");
+  if (Number.isNaN(Date.parse(mandate.issuedAt))) reasons.push("The issuedAt date is missing or not a date.");
   if (!isPlainObject(mandate.principal)) reasons.push("The mandate has no principal.");
   else {
     if (typeof mandate.principal.label !== "string" || !mandate.principal.label.trim()) reasons.push("The principal has no label.");
@@ -170,8 +171,8 @@ function structureReasons(mandate) {
     if (!Array.isArray(mandate.scope.actions) || !mandate.scope.actions.length || mandate.scope.actions.some((a) => typeof a !== "string" || !a.trim())) {
       reasons.push("The scope needs at least one named action.");
     }
-    if (!Array.isArray(mandate.scope.sites) || mandate.scope.sites.some((s) => typeof s !== "string" || !isHttpUrl(s))) {
-      reasons.push("The scope sites must be http(s) URLs.");
+    if (!Array.isArray(mandate.scope.sites) || !mandate.scope.sites.length || mandate.scope.sites.some((s) => typeof s !== "string" || !isHttpUrl(s))) {
+      reasons.push("The scope needs at least one site, as http(s) URLs.");
     }
     if (mandate.scope.limits !== undefined && !isPlainObject(mandate.scope.limits)) reasons.push("The limits field must be an object.");
   }

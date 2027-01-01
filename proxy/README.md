@@ -39,7 +39,7 @@ Then set the site's `llm_router` in both `agent-manifest.json` files:
 - Adds `Authorization: Bearer <GROQ_API_KEY>` on the server. It ignores any
   `Authorization` header from the browser.
 - CORS allows the GitHub Pages site and local test ports.
-- Caps `max_tokens` at 1024 and the body at 256 KB.
+- Caps `max_tokens` at 1024 and the body at 256 KB. Defaults `reasoning_effort` to `low` when missing or invalid so hidden reasoning does not use up the answer budget.
 - Best-effort limit per IP (20 a minute) and global (200 a minute). Over the limit it
   answers 429 in plain text: "This site's free model allowance is used up for now. Add
   your own key in the AI model settings to keep going."

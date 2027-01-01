@@ -156,6 +156,12 @@ export default {
     if ("max_completion_tokens" in capped) {
       capped.max_completion_tokens = Math.min(Number(capped.max_completion_tokens) || MAX_TOKENS, MAX_TOKENS);
     }
+    // gpt-oss spends hidden reasoning tokens out of the same output budget. Without a
+    // low default, a 1024-token answer can be cut off with empty content. Callers may
+    // still ask for low, medium or high; anything else falls back to low.
+    if (!["low", "medium", "high"].includes(capped.reasoning_effort)) {
+      capped.reasoning_effort = "low";
+    }
     // Never let the browser pick a model or pass its own key upstream.
     delete capped.api_key;
 
