@@ -102,10 +102,30 @@ class ProxyTest {
     assert.equal(many.response.status, 413);
 
     const long = await ProxyTest.call(
-      ProxyTest.validBody({ messages: [{ role: "user", content: "a".repeat(24001) }] }),
+      ProxyTest.validBody({ messages: [{ role: "user", content: "a".repeat(30001) }] }),
       { ip: "1.1.1.7" },
     );
     assert.equal(long.response.status, 413);
+
+    const extra = await ProxyTest.call(
+      ProxyTest.validBody({ messages: [{ role: "user", content: "hi", junk: "x".repeat(50000) }] }),
+      { ip: "1.1.1.10" },
+    );
+    assert.equal(extra.response.status, 200);
+    assert.equal(extra.calls[0].body.messages[0].junk, undefined);
+
+    const imagePart = await ProxyTest.call(
+      ProxyTest.validBody({ messages: [{ role: "user", content: [{ type: "image_url", image_url: { url: "data:..." } }] }] }),
+      { ip: "1.1.1.11" },
+    );
+    assert.equal(imagePart.response.status, 413);
+
+    const bigTools = await ProxyTest.call(
+      ProxyTest.validBody({ tools: [{ type: "function", function: { name: "x", description: "d".repeat(31000) } }] }),
+      { ip: "1.1.1.12" },
+    );
+    assert.equal(bigTools.response.status, 200);
+    assert.equal(bigTools.calls[0].body.tools, undefined);
 
     const huge = await ProxyTest.call(ProxyTest.validBody(), { ip: "1.1.1.8", raw: "x".repeat(129 * 1024) });
     assert.equal(huge.response.status, 413);

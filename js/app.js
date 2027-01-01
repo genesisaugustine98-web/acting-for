@@ -58,7 +58,7 @@ export class ActingForPage {
     this.lastCheck = null;
     this.lastIssued = null;
     this.lastChain = null;
-    /** @type {{id: string, mandate: object, revoked: boolean, privateJwk?: object}[]} */
+    /** @type {{id: string, mandate: object, revoked: boolean}[]} */
     this.myMandates = [];
     this.load();
   }
@@ -279,7 +279,8 @@ export class ActingForPage {
     );
     const hash = await mandateHash(mandate);
     const fingerprint = await keyFingerprint(publicJwk);
-    this.myMandates.push({ id, mandate, revoked: false, privateJwk });
+    // Sign with the one-time key, then let it fall out of scope: it is never stored or reused.
+    this.myMandates.push({ id, mandate, revoked: false });
     this.lastIssued = {
       id,
       hash,

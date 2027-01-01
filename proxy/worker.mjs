@@ -27,8 +27,9 @@ const MODEL = "openai/gpt-oss-120b";
 const UPSTREAM = "https://api.groq.com/openai/v1/chat/completions";
 const MAX_BODY_BYTES = 128 * 1024;
 const MAX_MESSAGES = 24;
-const MAX_MESSAGE_CHARS = 24000;
+const MAX_MESSAGE_CHARS = 30000;
 const MAX_TOOLS = 24;
+const MAX_TOOLS_CHARS = 30000;
 const MAX_TOKENS = 768;
 const UPSTREAM_TIMEOUT_MS = 30000;
 const WINDOW_MS = 60 * 1000;
@@ -99,33 +100,39 @@ function allowRequest(ip) {
   return true;
 }
 
-function messageChars(messages) {
-  let total = 0;
+/** Keep only the message fields the chat format needs, with text-only content. */
+function sanitizeMessages(messages) {
+  const out = [];
   for (const message of messages) {
-    if (!message || typeof message !== "object" || Array.isArray(message)) return Infinity;
-    if (typeof message.role !== "string" || !message.role.trim()) return Infinity;
+    if (!message || typeof message !== "object" || Array.isArray(message)) return null;
+    if (typeof message.role !== "string" || !message.role.trim()) return null;
+    const clean = { role: message.role };
     const content = message.content;
-    if (typeof content === "string") total += content.length;
+    if (typeof content === "string") clean.content = content;
+    else if (content === null || content === undefined) clean.content = null;
     else if (Array.isArray(content)) {
+      const parts = [];
       for (const part of content) {
-        if (part && typeof part === "object" && typeof part.text === "string") total += part.text.length;
-        else if (typeof part === "string") total += part.length;
-        else total += JSON.stringify(part ?? "").length;
+        if (typeof part === "string") parts.push({ type: "text", text: part });
+        else if (part && typeof part === "object" && part.type === "text" && typeof part.text === "string") {
+          parts.push({ type: "text", text: part.text });
+        } else return null;
       }
-    } else if (content !== null && content !== undefined) return Infinity;
-    if (Array.isArray(message.tool_calls)) total += JSON.stringify(message.tool_calls).length;
-    if (typeof message.tool_call_id === "string") total += message.tool_call_id.length;
-    if (typeof message.name === "string") total += message.name.length;
-    if (total > MAX_MESSAGE_CHARS) return total;
+      clean.content = parts;
+    } else return null;
+    if (typeof message.name === "string") clean.name = message.name;
+    if (typeof message.tool_call_id === "string") clean.tool_call_id = message.tool_call_id;
+    if (Array.isArray(message.tool_calls)) clean.tool_calls = message.tool_calls;
+    out.push(clean);
   }
-  return total;
+  return out;
 }
 
 /** Build the only body fields this proxy forwards upstream. */
-function forwardBody(body) {
+function forwardBody(body, messages) {
   const capped = {
     model: MODEL,
-    messages: body.messages,
+    messages,
     stream: Boolean(body.stream),
     max_tokens: Math.min(Number(body.max_tokens) || MAX_TOKENS, MAX_TOKENS),
     reasoning_effort: "low",
@@ -140,7 +147,10 @@ function forwardBody(body) {
     capped.top_p = Math.min(Math.max(body.top_p, 0), 1);
   }
   if (typeof body.stop === "string" || Array.isArray(body.stop)) capped.stop = body.stop;
-  if (Array.isArray(body.tools)) capped.tools = body.tools.slice(0, MAX_TOOLS);
+  if (Array.isArray(body.tools)) {
+    const tools = body.tools.slice(0, MAX_TOOLS);
+    if (JSON.stringify(tools).length <= MAX_TOOLS_CHARS) capped.tools = tools;
+  }
   if (typeof body.tool_choice === "string" || (body.tool_choice && typeof body.tool_choice === "object")) {
     capped.tool_choice = body.tool_choice;
   }
@@ -213,14 +223,18 @@ export default {
     if (body.messages.length > MAX_MESSAGES) {
       return text(413, `A request may carry at most ${MAX_MESSAGES} messages.`, request);
     }
-    if (messageChars(body.messages) > MAX_MESSAGE_CHARS) {
+    const messages = sanitizeMessages(body.messages);
+    if (!messages) {
+      return text(413, "A message has an unsupported shape or content type.", request);
+    }
+    if (JSON.stringify(messages).length > MAX_MESSAGE_CHARS) {
       return text(413, "The conversation is too long for the free allowance. Start a new chat or add your own key.", request);
     }
     if (Array.isArray(body.tools) && body.tools.length > MAX_TOOLS) {
       return text(413, `A request may carry at most ${MAX_TOOLS} tools.`, request);
     }
 
-    const capped = forwardBody(body);
+    const capped = forwardBody(body, messages);
 
     const headers = {
       "Content-Type": "application/json",
