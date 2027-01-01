@@ -15,7 +15,7 @@ Acting For was built by **Genesis Koodanga Augustine**, founder of **Genesis Uni
 - Blog: <https://agkoodanga.wordpress.com>
 - Other project: <https://13-50-108-254.sslip.io/>
 - Email: <genessaugustin98@gmail.com>
-- Phone: +234 912 435 2286
+- Phone and WhatsApp: +234 912 435 2286 (<https://wa.me/2349124352286>)
 
 The build record is public in this repo's commit history and in the evidence pack below.
 
