@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "acting_for",
+      "front_man": "acting_for_guide",
+      "aliases": [
+        "acting_for",
+        "acting_for_guide"
+      ],
+      "url": "acting_for"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

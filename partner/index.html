@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koodanga Counterparty Desk — a second signature for Acting For</title>
+  <meta name="description" content="The second origin of Acting For. It checks a mandate and signs an acknowledgement from its own key.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232f6f7e'/%3E%3Ccircle cx='20' cy='20' r='11' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M14 20l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="partner.css">
+  <script type="module" src="js/partner-page.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="./">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M13 20l5 5 9-10"/></svg>
+      <span>Koodanga Counterparty Desk</span>
+    </a>
+    <nav aria-label="Links">
+      <a href="https://genesisaugustine98-web.github.io/acting-for/">Acting For</a>
+      <a href="https://genesisaugustine98-web.github.io/acting-for/data/case.json">Case file</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">The second origin of Acting For</p>
+      <h1>A second signature, from another site.</h1>
+      <p class="lede">Acting For checks a principal's mandate. This desk is a second, separate origin: it checks the same mandate with its own code, then signs an acknowledgement with its own key. Both sides then hold a record that can be checked.</p>
+      <p class="small">The desk's key is made in this browser and kept here. It is a key identity, not a legal identity.</p>
+      <p class="mono small">Desk key fingerprint: <span id="desk-key">loading…</span></p>
+    </section>
+
+    <section class="card" aria-labelledby="case-title">
+      <h2 id="case-title">Check the real case mandate</h2>
+      <p>The desk fetches the published case file from the Acting For site, checks mandate <code>AF-2027-01-01-001</code>, and countersigns it if it is valid.</p>
+      <p><button id="case-check-button" type="button">Fetch, check and countersign the case mandate</button></p>
+    </section>
+
+    <section class="card" aria-labelledby="paste-title">
+      <h2 id="paste-title">Or check a pasted mandate</h2>
+      <label for="mandate-text">Mandate JSON</label>
+      <textarea id="mandate-text" rows="8" spellcheck="false" placeholder='{"type":"acting-for/mandate", ...}'></textarea>
+      <p><button id="mandate-check-button" type="button">Check and countersign</button></p>
+    </section>
+
+    <section class="card" aria-labelledby="result-title">
+      <h2 id="result-title">Result</h2>
+      <p id="desk-result" role="status" class="status"></p>
+      <label for="desk-ack">Acknowledgement (the countersign)</label>
+      <textarea id="desk-ack" rows="10" readonly placeholder="No acknowledgement yet."></textarea>
+      <p class="small">The acknowledgement is signed with the desk key and holds the mandate hash, the checks, the time, and the desk's public key. Another party can verify it with <code>verifyAck</code> in <code>mandate.js</code>. This page is <code>https://cdn.jsdelivr.net/gh/genesisaugustine98-web/acting-for@main/partner/</code>; its key lives in this browser only, so a different browser makes a different desk key.</p>
+    </section>
+
+    <section class="card" aria-labelledby="agents-title">
+      <h2 id="agents-title">For assistants</h2>
+      <p>This desk publishes an agent network and one shared read. A calling site's assistant asks the desk; the visitor sees one consent card; the desk returns the verdict and the countersign.</p>
+      <pre><code>Network: https://cdn.jsdelivr.net/gh/genesisaugustine98-web/acting-for@main/partner/counterparty_desk
+Shared read: counterparty_check {"case": true} or {"mandate": "&lt;JSON&gt;"}
+Returns: { ok, verdict, reasons, checks, mandateId, partner, ack }</code></pre>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Koodanga Counterparty Desk verifies public text and signatures only. A valid countersign shows that this desk's key checked a mandate at that time. It does not prove who holds the principal's key in the real world.</p>
+  </footer>
+</body>
+</html>

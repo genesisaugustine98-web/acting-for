@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acting For — who does this agent act for?</title>
+  <meta name="description" content="A signed mandate and a checkable receipt for agents that act for people. Check a mandate, see a real 8,009-row operation, or issue your own.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="./">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="24" rx="4"/><path d="M12 17h16M12 23h9"/><circle cx="30" cy="10" r="6" class="seal"/></svg>
+      <span>Acting For</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#case">Real case</a>
+      <a href="#check">Check</a>
+      <a href="#issue">Issue</a>
+      <a href="#assistant">Ask</a>
+      <a href="#developers">For developers</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="kicker">A signed mandate and a checkable receipt for agents that act for people</p>
+      <h1 id="hero-title">Who does this agent <em>act for?</em></h1>
+      <p class="lede">A website's assistant can act for you at another site. Today the other site gets a consent card and a name. Acting For gives both sides a signed answer: who the agent acts for, what it may do, and what it did.</p>
+      <p class="hero-note">Code checks the signature, the scope and the dates. The model only explains. Your key stays in your browser.</p>
+      <div class="hero-actions">
+        <a class="button" href="#case">See the real case</a>
+        <a class="button ghost" href="#check">Check a mandate</a>
+        <a class="button ghost" href="#issue">Issue one</a>
+      </div>
+    </section>
+
+    <section id="case" class="card" aria-labelledby="case-title">
+      <h2 id="case-title">The real case: 8,009 rows, one authority</h2>
+      <p>Koodanga Research gave its Telegraph submit agent a scoped authority for a live evaluation submission: submit and withdraw rows for three intents at one site, 33 batches, no payments. The public evidence pack holds the record.</p>
+      <p id="case-numbers" class="numbers"></p>
+      <p id="case-mandate-line" class="mono small"></p>
+      <p id="case-chain" class="mono small"></p>
+      <p class="actions-row">
+        <button id="case-verify-button" type="button">Verify the 33-receipt chain in this browser</button>
+        <a class="small" href="https://github.com/genesisaugustine98-web/telegraph-s2p2-eval-material" target="_blank" rel="noopener">Evidence pack on GitHub</a>
+      </p>
+      <p id="case-verify" role="status" class="status"></p>
+      <p class="small">The mandate was signed on 1 Jan 2027 for the final day of the window. The receipts are the agent's real batch uploads from 31 Dec – 1 Jan, as recorded in the evidence pack. The node does not co-sign. The Counterparty Desk on a second origin shows the two-sided case; open it from the chat or from the link below.</p>
+      <p class="small"><a href="https://cdn.jsdelivr.net/gh/genesisaugustine98-web/acting-for@main/partner/" target="_blank" rel="noopener">Open the Counterparty Desk (second origin)</a></p>
+    </section>
+
+    <section id="check" class="card" aria-labelledby="check-title">
+      <h2 id="check-title">Check a mandate</h2>
+      <p>Paste a mandate, or pick a sample. Code checks the signature, the dates, the scope and the revocations on this page. Nothing leaves your browser.</p>
+      <label for="check-sample">Sample</label>
+      <select id="check-sample">
+        <option value="">— pick a sample —</option>
+        <option value="valid">Valid sample</option>
+        <option value="expired">Expired sample</option>
+        <option value="tampered">Tampered sample</option>
+      </select>
+      <label for="check-text">Or paste mandate JSON</label>
+      <textarea id="check-text" rows="6" spellcheck="false" placeholder='{"type":"acting-for/mandate", ...}'></textarea>
+      <p class="actions-row"><button id="check-button" type="button">Check it</button></p>
+      <p id="check-result" role="status" class="status"></p>
+    </section>
+
+    <section id="issue" class="card" aria-labelledby="issue-title">
+      <h2 id="issue-title">Issue a mandate</h2>
+      <p>Make a signed permission slip for an agent that acts for you. The private key is made in this browser and never leaves it. The mandate says which agent, which actions, which sites and how long.</p>
+      <form id="issue-form" novalidate>
+        <label for="issue-label">Who the agent acts for
+          <input id="issue-label" name="label" type="text" maxlength="80" required placeholder="e.g. Ada (sample visitor)">
+        </label>
+        <label for="issue-agent">Agent name
+          <input id="issue-agent" name="agentLabel" type="text" maxlength="80" required placeholder="e.g. Helper agent">
+        </label>
+        <label for="issue-origin">Agent origin (http or https URL)
+          <input id="issue-origin" name="agentOrigin" type="url" maxlength="200" required placeholder="https://helper.example">
+        </label>
+        <label for="issue-actions">Actions (comma separated)
+          <input id="issue-actions" name="actions" type="text" maxlength="500" required placeholder="read_public_facts, record_receipt">
+        </label>
+        <label for="issue-sites">Sites (comma separated, http or https URLs)
+          <input id="issue-sites" name="sites" type="text" maxlength="500" required placeholder="https://example.org">
+        </label>
+        <label for="issue-days">Days valid (1 to 30)
+          <input id="issue-days" name="days" type="number" min="1" max="30" value="7" required>
+        </label>
+        <p class="actions-row"><button id="issue-button" type="submit">Sign mandate in this browser</button></p>
+      </form>
+      <p id="issue-result" role="status" class="status"></p>
+      <label for="issued-json">Your signed mandate</label>
+      <textarea id="issued-json" rows="7" readonly></textarea>
+      <p class="actions-row"><button id="revoke-button" type="button">Revoke the last mandate</button></p>
+      <pre id="issued-list" class="issued-list small"></pre>
+      <p class="small">Revocation here is kept in this browser. Another site sees a revoked mandate only when it checks that revocation list; a full deployment would publish a signed revocation.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Acting For</h2>
+      <p>Ask in plain words: check the real case mandate, verify the receipt chain, read a sample, make a mandate for your agent, or ask the Counterparty Desk to countersign the real case.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The Counterparty Desk is contacted only after you agree on a consent card. Your key stays in this browser.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="developers" class="card" aria-labelledby="dev-title">
+      <h2 id="dev-title">For developers</h2>
+      <p>Acting For is itself an open agentic website. Your agents can use it, and you can copy the check into your own site.</p>
+      <div class="dev-grid">
+        <article>
+          <h3>Call this site's network</h3>
+          <p>Add the network URL to an agent's <code>tools</code> and this origin to <code>allowed_peers</code>. Your visitor agrees on a card, then this network runs in their browser on their own key.</p>
+          <pre><code>"tools": ["https://genesisaugustine98-web.github.io/acting-for/acting_for"]</code></pre>
+        </article>
+        <article>
+          <h3>Copy the check</h3>
+          <p><code>js/mandate.js</code> is one module with no server and no dependency. It signs and verifies mandates, signs acknowledgements, and verifies a receipt chain with WebCrypto P-256.</p>
+          <pre><code>import { verifyMandate } from "./js/mandate.js";
+const result = await verifyMandate(mandateJson);
+// { valid, reasons, checks } — code decides</code></pre>
+        </article>
+        <article>
+          <h3>Use the Counterparty Desk</h3>
+          <p>The second origin has a callable network and one public shared read, <code>counterparty_check</code>. It verifies a mandate and returns a signed acknowledgement.</p>
+          <pre><code>https://cdn.jsdelivr.net/gh/genesisaugustine98-web/acting-for@main/partner/counterparty_desk</code></pre>
+        </article>
+      </div>
+      <p class="small">Format: a mandate is <code>acting-for/mandate</code> v1. A receipt is <code>acting-for/receipt</code> v1 with <code>prev</code> and <code>hash</code>. An acknowledgement is <code>acting-for/ack</code> v1. Source and notes: <a href="https://github.com/genesisaugustine98-web/acting-for" target="_blank" rel="noopener">github.com/genesisaugustine98-web/acting-for</a>.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Acting For checks public text and signatures only. A valid mandate shows that a key holder authorised a scope; it does not prove who holds that key in the real world. The model never decides validity.</p>
+  </footer>
+</body>
+</html>

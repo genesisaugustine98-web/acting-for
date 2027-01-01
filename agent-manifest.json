@@ -1,0 +1,72 @@
+{
+  "brand": "Acting For",
+  "networks": [
+    {
+      "name": "acting_for",
+      "front_man": "acting_for_guide",
+      "hocon": "./acting_for.network.json",
+      "description": "Check who an agent acts for: verify a signed mandate, see the real case and its receipt chain, or make a signed mandate for a visitor's agent.",
+      "tags": ["agentified-website", "mandate", "authority", "receipts"],
+      "sample_queries": [
+        "What does the real case mandate say?",
+        "Verify the real case receipt chain.",
+        "Check the expired sample mandate.",
+        "Make a mandate for my helper agent to read public facts at example.org for 7 days.",
+        "Ask the Counterparty Desk to countersign the real case mandate.",
+        "Can you sign a contract for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": ["https://cdn.jsdelivr.net"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the Koodanga Counterparty Desk at cdn.jsdelivr.net, after the visitor agrees on a consent card, plus this page's own read and write actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "acting_for",
+    "front_man": "acting_for_guide",
+    "available": false,
+    "reason": "This is a static bundle. A public MCP facade needs an application host."
+  },
+  "theme": { "primary": "#1f3a5f" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "acting_for",
+        "front_man": "acting_for_guide",
+        "aliases": ["acting_for", "acting_for_guide"],
+        "url": "acting_for"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_acting_for_state",
+      "check_mandate",
+      "verify_case_chain",
+      "issue_mandate",
+      "revoke_mandate"
+    ]
+  }
+}

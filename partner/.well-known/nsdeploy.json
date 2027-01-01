@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "counterparty_desk",
+      "front_man": "counterparty_clerk",
+      "aliases": [
+        "counterparty_desk",
+        "counterparty_clerk"
+      ],
+      "url": "counterparty_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

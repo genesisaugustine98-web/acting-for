@@ -1,0 +1,62 @@
+{
+  "brand": "Koodanga Counterparty Desk",
+  "networks": [
+    {
+      "name": "counterparty_desk",
+      "front_man": "counterparty_clerk",
+      "hocon": "./counterparty_desk.network.json",
+      "description": "Checks a mandate that another site's visitor brought and returns a signed acknowledgement from a second origin.",
+      "tags": ["agentified-website", "counterparty", "acknowledgement"],
+      "sample_queries": [
+        "Countersign the real case mandate AF-2027-01-01-001.",
+        "Check this mandate and return your acknowledgement."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This desk calls no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "counterparty_desk",
+    "front_man": "counterparty_clerk",
+    "available": false,
+    "reason": "This is a static bundle. A public MCP facade needs an application host."
+  },
+  "theme": { "primary": "#1f3a5f" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "counterparty_desk",
+        "front_man": "counterparty_clerk",
+        "aliases": ["counterparty_desk", "counterparty_clerk"],
+        "url": "counterparty_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./bridge/bridge-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["counterparty_check"]
+  }
+}

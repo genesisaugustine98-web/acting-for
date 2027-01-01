@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "acting_for"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
