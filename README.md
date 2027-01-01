@@ -18,6 +18,7 @@ Live site: <https://genesisaugustine98-web.github.io/acting-for/>
 
 - The case mandate `AF-2027-01-01-001` was signed on 1 Jan 2027 and is valid to 31 Jan 2027. The receipts are the agent's real batch uploads from 31 Dec – 1 Jan, as recorded in the evidence pack. The accepted count in the case file is a live snapshot and grows as the node's material check runs.
 - **The Telegraph node did not co-sign.** Its records are the agent's own submission records.
+- The case totals are a live snapshot of the node's records at `snapshotAt` in `data/case.json` (accepted = eligible + admitted). The public evidence pack shows the last snapshot published to it, so its README counts can be older. The 33 upload responses and row files that the receipts hash match the public pack.
 - The partner countersign demo is our own desk, not a Telegraph signature. Its key is a browser-local key, not a registered partner identity.
 - A self-signed key is a key identity, not a legal identity. A valid mandate shows that a key holder authorised a scope; it does not prove who holds that key in the real world.
 - Revocation is kept in this browser. A full deployment would publish a signed revocation list.
