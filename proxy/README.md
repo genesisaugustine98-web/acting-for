@@ -1,4 +1,4 @@
-# Acting For model proxy (Cloudflare Worker)
+# Mandate model proxy (Cloudflare Worker)
 
 The site is static, so it cannot hold a key. This Worker holds the site's provider key
 (`GROQ_API_KEY`, a Cloudflare secret) and pays for visitors who do not add their own

@@ -1,4 +1,4 @@
-// Acting For model proxy for Cloudflare Workers.
+// Mandate model proxy for Cloudflare Workers.
 //
 // The site is static, so it cannot hold a provider key. This Worker holds the key as
 // a Cloudflare secret (GROQ_API_KEY), adds it on the server, and forwards the call to
@@ -101,7 +101,7 @@ export default {
     }
 
     if (origin && !ALLOWED_ORIGINS.has(origin)) {
-      return text(403, "This proxy serves the Acting For site only.", request);
+      return text(403, "This proxy serves the Mandate site only.", request);
     }
 
     if (url.pathname === "/" || url.pathname === "/health") {

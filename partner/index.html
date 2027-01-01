@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Koodanga Counterparty Desk — a second signature for Acting For</title>
-  <meta name="description" content="The counterparty desk of Acting For. Its network file and shared read come from a second origin (jsDelivr). It checks a mandate and signs an acknowledgement from its own key.">
+  <title>Koodanga Counterparty Desk — a second signature for Mandate</title>
+  <meta name="description" content="The counterparty desk of Mandate. Its network file and shared read come from a second origin (jsDelivr). It checks a mandate and signs an acknowledgement from its own key.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232f6f7e'/%3E%3Ccircle cx='20' cy='20' r='11' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M14 20l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="agent-manifest" href="agent-manifest.json">
   <link rel="stylesheet" href="partner.css">
@@ -17,23 +17,23 @@
       <span>Koodanga Counterparty Desk</span>
     </a>
     <nav aria-label="Links">
-      <a href="https://genesisaugustine98-web.github.io/acting-for/">Acting For</a>
+      <a href="https://genesisaugustine98-web.github.io/acting-for/">Mandate</a>
       <a href="https://genesisaugustine98-web.github.io/acting-for/data/case.json">Case file</a>
     </nav>
   </header>
 
   <main>
     <section class="hero">
-      <p class="kicker">The counterparty desk of Acting For</p>
+      <p class="kicker">The counterparty desk of Mandate</p>
       <h1>A second signature, from another site.</h1>
-      <p class="lede">Acting For checks a principal's mandate. This desk is a second, separate origin: it checks the same mandate with its own code, then signs an acknowledgement with its own key. Both sides then hold a record that can be checked.</p>
+      <p class="lede">Mandate checks a principal's mandate. This desk is a second, separate origin: it checks the same mandate with its own code, then signs an acknowledgement with its own key. Both sides then hold a record that can be checked.</p>
       <p class="small">The desk's key is made in this browser and kept here. It is a key identity, not a legal identity.</p>
       <p class="mono small">Desk key fingerprint: <span id="desk-key">loading…</span></p>
     </section>
 
     <section class="card" aria-labelledby="case-title">
       <h2 id="case-title">Check the real case mandate</h2>
-      <p>The desk fetches the published case file from the Acting For site, checks mandate <code>AF-2027-01-01-001</code>, and countersigns it if it is valid.</p>
+      <p>The desk fetches the published case file from the Mandate site, checks mandate <code>AF-2027-01-01-001</code>, and countersigns it if it is valid.</p>
       <p><button id="case-check-button" type="button">Fetch, check and countersign the case mandate</button></p>
     </section>
 

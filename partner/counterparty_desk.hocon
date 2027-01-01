@@ -3,7 +3,7 @@
 # Build and check from this folder:
 #   node SKILL_DIR/scripts/build_network.mjs counterparty_desk.hocon --manifest agent-manifest.json
 #
-# The desk is the second origin of Acting For. It checks a mandate that another site's
+# The desk is the second origin of Mandate. It checks a mandate that another site's
 # visitor brought, then signs an acknowledgement with its own key when the mandate is valid.
 
 {

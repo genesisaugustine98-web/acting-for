@@ -1,4 +1,4 @@
-// Acting For — mandate and acknowledgement format.
+// Mandate — mandate and acknowledgement format.
 //
 // A mandate is a small JSON document a person (the principal) signs with a key that
 // stays in their browser. It says which agent may do what, where, and until when.
@@ -149,7 +149,7 @@ function isHttpUrl(text) {
 function structureReasons(mandate) {
   const reasons = [];
   if (!isPlainObject(mandate)) return ["The text is not a JSON object."];
-  if (mandate.type !== TYPE_MANDATE) reasons.push("This is not an Acting For mandate (type must be acting-for/mandate).");
+  if (mandate.type !== TYPE_MANDATE) reasons.push("This is not a Mandate (type must be acting-for/mandate).");
   if (mandate.version !== VERSION) reasons.push(`Unsupported mandate version: ${JSON.stringify(mandate.version)}.`);
   if (typeof mandate.id !== "string" || !mandate.id.trim()) reasons.push("The mandate has no id.");
   if (Number.isNaN(Date.parse(mandate.issuedAt))) reasons.push("The issuedAt date is missing or not a date.");
@@ -280,7 +280,7 @@ export async function issueAck(fields, partnerPrivateJwk) {
 export async function verifyAck(ack, options = {}) {
   const reasons = [];
   if (!isPlainObject(ack)) return { valid: false, reasons: ["The acknowledgement is not an object."] };
-  if (ack.type !== TYPE_ACK) reasons.push("This is not an Acting For acknowledgement.");
+  if (ack.type !== TYPE_ACK) reasons.push("This is not a Mandate acknowledgement.");
   if (ack.version !== VERSION) reasons.push("Unsupported acknowledgement version.");
   if (typeof ack.mandateId !== "string" || !ack.mandateId) reasons.push("The acknowledgement has no mandate id.");
   if (typeof ack.mandateHash !== "string" || !ack.mandateHash) reasons.push("The acknowledgement has no mandate hash.");

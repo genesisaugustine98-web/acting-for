@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deploy the Acting For model proxy Worker (multipart module upload).
+"""Deploy the Mandate model proxy Worker (multipart module upload).
 
 Reads Cloudflare credentials from /home/ubuntu/.cloudflare_env and the provider key
 from /home/ubuntu/.acting_for_secrets. Never accepts secrets as CLI arguments.

@@ -1,4 +1,4 @@
-// Checks that Acting For's network, manifest, actions and page code work together.
+// Checks that Mandate's network, manifest, actions and page code work together.
 // Run: node --test "tests/*.test.mjs"
 // These tests use the real runtime and the real page code, with a scripted model.
 // They do not call an LLM provider.
@@ -93,6 +93,7 @@ class SiteTest {
   static async testNetworkIsValid() {
     const loaded = await SiteTest.load();
     assert.deepEqual(validateNetwork(loaded.network).errors, []);
+    assert.equal(loaded.manifest.brand, "Mandate");
     assert.equal(loaded.network.findFrontMan(), loaded.manifest.networks[0].front_man);
     assert.equal(loaded.manifest.peer_policy.mode, "closed");
     assert.deepEqual(loaded.manifest.allowed_peers, ["https://cdn.jsdelivr.net"]);

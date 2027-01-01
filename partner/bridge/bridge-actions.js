@@ -30,7 +30,7 @@ class BridgeActions {
     return {
       name: "counterparty_check",
       description:
-        "Ask the Koodanga Counterparty Desk to check a mandate and countersign it when it is valid. Changes nothing on the desk. Use case true for the real case mandate published by Acting For, or pass mandate JSON text for one the visitor brought. Returns verdict (valid or not_valid), plain reasons, checks, the mandate id, the desk label and key fingerprint, and ack: the signed acknowledgement, or null when the mandate is not valid. Call it when the visitor asks for a second-origin countersign.",
+        "Ask the Koodanga Counterparty Desk to check a mandate and countersign it when it is valid. Changes nothing on the desk. Use case true for the real case mandate published by Mandate, or pass mandate JSON text for one the visitor brought. Returns verdict (valid or not_valid), plain reasons, checks, the mandate id, the desk label and key fingerprint, and ack: the signed acknowledgement, or null when the mandate is not valid. Call it when the visitor asks for a second-origin countersign.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,

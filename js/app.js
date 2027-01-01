@@ -1,4 +1,4 @@
-// Acting For — page logic.
+// Mandate — page logic.
 //
 // One page object owns all state. The page's buttons call its methods, and so do the
 // assistant's website actions (site-actions.js). Rules live here, not in the action

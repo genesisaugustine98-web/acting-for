@@ -1,14 +1,16 @@
-# Acting For
+# Mandate
 
 A signed mandate and a checkable receipt, for agents that act for people.
 
-A website's assistant can act for you at another site. Today the other site gets a consent card and a name. Acting For gives both sides a signed answer: **who the agent acts for, what it may do, and what it did.**
+A website's assistant can act for you at another site. Today the other site gets a consent card and a name. Mandate gives both sides a signed answer: **who the agent acts for, what it may do, and what it did.**
+
+Technical names keep the original `acting_for` / `acting-for` identifiers for compatibility: the network name, the `acting-for/mandate` format, the repo and page path, and the proxy URL do not change.
 
 Live site: <https://genesisaugustine98-web.github.io/acting-for/>
 
 ## Who built this
 
-Acting For was built by **Genesis Koodanga Augustine**, founder of **Genesis Universal Solutions**, from Zing LGA, Taraba State, Nigeria.
+Mandate was built by **Genesis Koodanga Augustine**, founder of **Genesis Universal Solutions**, from Zing LGA, Taraba State, Nigeria.
 
 - GitHub: <https://github.com/genesisaugustine98-web>
 - LinkedIn: <https://www.linkedin.com/in/genesis-augustine-5057b5439>

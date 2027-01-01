@@ -1,4 +1,4 @@
-// Koodanga Counterparty Desk — the second origin of Acting For.
+// Koodanga Counterparty Desk — the second origin of Mandate.
 //
 // The desk checks a mandate that another site's visitor brought, then signs an
 // acknowledgement (a countersign) with its own key if the mandate is valid. The key is
