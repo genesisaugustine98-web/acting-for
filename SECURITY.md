@@ -20,7 +20,7 @@ Mandate is a small, offline-verifiable authorisation record. This file states ex
 | Replaying a permit nonce is detectable | `verifyPermit` `seenNonces` | vector `permit-replayed` |
 | A receipt chain cannot be reordered, deleted or edited without detection | hash links in `verifyReceiptChain` | vectors `receipts-*` |
 | Agent instructions are bound to the mandate when a hash is included | `instructionsHash` + `verifyMandate` drift result | vectors `instructions-*`, samples `instructions` / `instructions-drift` |
-| The browser page cannot be framed, leaks no referrer, and allows only its own scripts, styles and the configured proxy | CSP `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `referrer: no-referrer` in `index.html` / `partner/index.html` | `tests/security.test.mjs`, live header probe |
+| The browser page restricts scripts, styles, connections, frames, objects, base and form targets, and sends only the origin as referrer to other origins | Meta CSP `default-src 'self'`, `script-src 'self'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'self'`, restricted `connect-src` / `frame-src`; `referrer: strict-origin-when-cross-origin` in `index.html` / `partner/index.html`. A meta CSP cannot set `frame-ancestors`; a host that needs clickjacking protection must send that header. | `tests/security.test.mjs`, live response probe |
 | The optional proxy only accepts allow-listed input fields, caps size, requires an allowed Origin and does not retain issued private keys | `proxy/worker.mjs` | `tests/security.test.mjs`, audit notes |
 | A model response can never change a verdict | UI renders deterministic verifier output; model text is explanation only | `tests/agentified.test.mjs` |
 
