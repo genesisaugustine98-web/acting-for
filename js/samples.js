@@ -14,8 +14,8 @@ export const SAMPLES = [
         "key": {
           "kty": "EC",
           "crv": "P-256",
-          "x": "RF0gjeSb5-GtVXjFggjGJYDnTqOveFIscqtb6Q2cVaI",
-          "y": "gUGcjPNiEAifdU5tlH_cycY0A9Kr0GOMwWysV1Xyc4k"
+          "x": "29s7kPFU8OlMVS-WV8PA36rt86YoSrV6Y11AhFRf58c",
+          "y": "HaOWpCSfIdFqOmJOJ8efBQj2rB2BxpQk6kDl8j6VUCc"
         }
       },
       "agent": {
@@ -37,9 +37,9 @@ export const SAMPLES = [
         }
       },
       "notBefore": "2027-01-01T09:00:00Z",
-      "expires": "2027-01-08T00:00:00Z",
+      "expires": "2027-01-31T00:00:00Z",
       "nonce": "sample-valid",
-      "signature": "aY1o-sIfjcZOMPMuKL0S97zHxVj-QlYV2fWW-joAK5wIxK-WPSz5_nHQevtNHAJtlsxP_rMDmGQ0DQq9pV5y7w"
+      "signature": "NmPQELTHa4wi3UwLcctDJN4csXOyamWTByEie6-3Ek5zbzRNnjuelJIPnBATN3qUwKi5xluDvqxWCEGo_ZtSXA"
     }
   },
   {
@@ -56,8 +56,8 @@ export const SAMPLES = [
         "key": {
           "kty": "EC",
           "crv": "P-256",
-          "x": "RF0gjeSb5-GtVXjFggjGJYDnTqOveFIscqtb6Q2cVaI",
-          "y": "gUGcjPNiEAifdU5tlH_cycY0A9Kr0GOMwWysV1Xyc4k"
+          "x": "29s7kPFU8OlMVS-WV8PA36rt86YoSrV6Y11AhFRf58c",
+          "y": "HaOWpCSfIdFqOmJOJ8efBQj2rB2BxpQk6kDl8j6VUCc"
         }
       },
       "agent": {
@@ -81,7 +81,7 @@ export const SAMPLES = [
       "notBefore": "2027-01-01T09:00:00Z",
       "expires": "2026-12-31T00:00:00Z",
       "nonce": "sample-expired",
-      "signature": "N0V003D0tHZ9CbHzQMiTJ4rPZmjVa3jw9vVtgiedGxiWnsQS68rInQCSGcD4y2dEfNeSDWMEV9w3KfP69Wm5qg"
+      "signature": "toNkkqdBrywBfjtDAIR3EU_QKgMVrcn0yVgSgUvhFbwjFV_9h9QqVX3O1txTKRTyWwaj79stSJ135ajSCdbjxA"
     }
   },
   {
@@ -98,8 +98,8 @@ export const SAMPLES = [
         "key": {
           "kty": "EC",
           "crv": "P-256",
-          "x": "RF0gjeSb5-GtVXjFggjGJYDnTqOveFIscqtb6Q2cVaI",
-          "y": "gUGcjPNiEAifdU5tlH_cycY0A9Kr0GOMwWysV1Xyc4k"
+          "x": "29s7kPFU8OlMVS-WV8PA36rt86YoSrV6Y11AhFRf58c",
+          "y": "HaOWpCSfIdFqOmJOJ8efBQj2rB2BxpQk6kDl8j6VUCc"
         }
       },
       "agent": {
@@ -122,9 +122,9 @@ export const SAMPLES = [
         }
       },
       "notBefore": "2027-01-01T09:00:00Z",
-      "expires": "2027-01-08T00:00:00Z",
+      "expires": "2027-01-31T00:00:00Z",
       "nonce": "sample-valid",
-      "signature": "aY1o-sIfjcZOMPMuKL0S97zHxVj-QlYV2fWW-joAK5wIxK-WPSz5_nHQevtNHAJtlsxP_rMDmGQ0DQq9pV5y7w"
+      "signature": "NmPQELTHa4wi3UwLcctDJN4csXOyamWTByEie6-3Ek5zbzRNnjuelJIPnBATN3qUwKi5xluDvqxWCEGo_ZtSXA"
     }
   }
 ];

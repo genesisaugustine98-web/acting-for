@@ -77,7 +77,7 @@ async function main() {
   const principal = await generateKeyPair(); // private key is discarded below
   const mandateId = "AF-2027-01-01-001";
   const issuedAt = snapshotAt;
-  const expires = "2027-01-02T00:00:00Z";
+  const expires = "2027-01-31T00:00:00Z";
   const mandate = await issueMandate(
     {
       id: mandateId,
@@ -192,7 +192,7 @@ async function main() {
     sites: ["https://example.org"],
     limits: { maxWrites: 1, maxPayments: 0 },
   };
-  const validSample = await issueMandate({ ...base, id: "AF-SAMPLE-VALID", expires: "2027-01-08T00:00:00Z", nonce: "sample-valid" }, sampleKey.privateJwk);
+  const validSample = await issueMandate({ ...base, id: "AF-SAMPLE-VALID", expires: "2027-01-31T00:00:00Z", nonce: "sample-valid" }, sampleKey.privateJwk);
   const expiredSample = await issueMandate({ ...base, id: "AF-SAMPLE-EXPIRED", expires: "2026-12-31T00:00:00Z", nonce: "sample-expired" }, sampleKey.privateJwk);
   const tamperedSample = JSON.parse(JSON.stringify(validSample));
   tamperedSample.id = "AF-SAMPLE-TAMPERED";

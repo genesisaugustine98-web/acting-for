@@ -9,16 +9,16 @@ Live site: <https://genesisaugustine98-web.github.io/acting-for/>
 ## What you can do here
 
 - **Check a mandate.** Paste one, or pick a sample. Code checks the ECDSA P-256 signature, the dates, the scope and the local revocation list. The model only explains; it never decides validity.
-- **See the real case.** Koodanga Research gave its Telegraph submit agent a scoped authority: submit and withdraw rows for three intents at one site, 33 batches, no payments. The public evidence pack holds the record: **8,009 stored rows, 3,051 accepted, 4,924 pending, 33 needs-review, 1 rejected, 33 batch receipts**. Verify all 33 receipt hashes in the browser.
+- **See the real case.** Koodanga Research gave its Telegraph submit agent a scoped authority: submit and withdraw rows for three intents at one site, 33 batches, no payments. The public evidence pack holds the record: **8,009 stored rows, 33 batch receipts**, and a live node snapshot (accepted count grows as the node's material check runs; the case file shows the snapshot time and counts). Verify all 33 receipt hashes in the browser.
 - **Issue a mandate.** Make a signed permission slip for an agent in your browser. The private key is made in the browser and never leaves it.
 - **Ask the assistant.** The site is an open agentic website: an `acting_for` network with a guide agent and a `receipt_clerk`, five page actions, and a partner desk on a second origin.
-- **See the two-sided case.** The **Koodanga Counterparty Desk** on a second origin (`partner/`, served through jsDelivr) checks the same mandate with its own code and signs an acknowledgement (a countersign) with its own key.
+- **See the two-sided case.** The **Koodanga Counterparty Desk** (`partner/`) checks the same mandate with its own code and signs an acknowledgement (a countersign) with its own key. Its page is on GitHub Pages; its callable network file and shared read come from a second origin (jsDelivr).
 
 ## The real case: honest limits
 
-- The case mandate `AF-2027-01-01-001` was signed on 1 Jan 2027 for the final day of the window. The receipts are the agent's real batch uploads from 31 Dec – 1 Jan, as recorded in the evidence pack.
+- The case mandate `AF-2027-01-01-001` was signed on 1 Jan 2027 and is valid to 31 Jan 2027. The receipts are the agent's real batch uploads from 31 Dec – 1 Jan, as recorded in the evidence pack. The accepted count in the case file is a live snapshot and grows as the node's material check runs.
 - **The Telegraph node did not co-sign.** Its records are the agent's own submission records.
-- The partner countersign demo is our own second origin, not a Telegraph signature.
+- The partner countersign demo is our own desk, not a Telegraph signature. Its key is a browser-local key, not a registered partner identity.
 - A self-signed key is a key identity, not a legal identity. A valid mandate shows that a key holder authorised a scope; it does not prove who holds that key in the real world.
 - Revocation is kept in this browser. A full deployment would publish a signed revocation list.
 
@@ -42,7 +42,8 @@ The tests use the real runtime and page code with a scripted model. They call no
 ## Call or copy
 
 - Network URL: `https://genesisaugustine98-web.github.io/acting-for/acting_for`
-- Partner desk: `https://cdn.jsdelivr.net/gh/genesisaugustine98-web/acting-for@main/partner/counterparty_desk`
+- Partner page: `https://genesisaugustine98-web.github.io/acting-for/partner/`
+- Partner desk network: `https://cdn.jsdelivr.net/gh/genesisaugustine98-web/acting-for@main/partner/counterparty_desk`
 - Shared partner read: `counterparty_check` with `{"case": true}` or `{"mandate": "<JSON>"}`; returns `{ ok, verdict, reasons, checks, mandateId, partner, ack }`.
 
 Evidence pack: <https://github.com/genesisaugustine98-web/telegraph-s2p2-eval-material>

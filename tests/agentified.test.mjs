@@ -129,9 +129,12 @@ class SiteTest {
     assert.equal(CASE.principal.label, "Koodanga Research");
     assert.equal(CASE.mandate.agent.label, "Telegraph submit agent");
     assert.equal(CASE.receipts.count, 33);
-    assert.equal(CASE.operation.totals.storedRows, 8009);
-    assert.equal(CASE.operation.totals.accepted, 3051);
-    assert.equal(CASE.operation.totals.batches, 33);
+    const t = CASE.operation.totals;
+    assert.equal(t.storedRows, 8009);
+    // The live node snapshot moves as the material check runs, so check the sum, not one value.
+    assert.equal(t.accepted + t.pendingMaterialCheck + t.needsReview + t.rejected, t.storedRows);
+    assert.ok(t.accepted > 0 && t.accepted <= t.storedRows);
+    assert.equal(t.batches, 33);
     const check = await ActingForPage.page.checkNamed("case");
     assert.equal(check.verdict, "valid", check.reasons.join(" "));
     const chain = await ActingForPage.page.verifyCaseChain();
