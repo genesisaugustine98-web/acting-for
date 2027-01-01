@@ -313,6 +313,14 @@ export class ActingForPage {
       const el = document.querySelector(`#${id}`);
       if (el) el.textContent = text;
     };
+    const show = (id, visible) => {
+      const el = document.querySelector(`#${id}`);
+      if (el) el.hidden = !visible;
+    };
+    const setClass = (id, cls) => {
+      const el = document.querySelector(`#${id}`);
+      if (el) el.setAttribute("class", cls);
+    };
     const c = this.case;
     const t = c.operation.totals;
     set(
@@ -332,8 +340,10 @@ export class ActingForPage {
           ? `Verified in this browser: ${v.count} receipts, every hash matches, root equals the published root.`
           : `Chain check failed: ${v.reasons.join(" ") || "root mismatch"}`,
       );
+      setClass("case-verify", v.valid && v.matchesPublished ? "status ok" : "status bad");
     } else {
       set("case-verify", "");
+      setClass("case-verify", "status");
     }
 
     if (this.checkResult) {
@@ -346,8 +356,10 @@ export class ActingForPage {
       } else {
         set("check-result", `Not valid. ${r.reasons.join(" ") || "A check failed."}`);
       }
+      setClass("check-result", r.verdict === "valid" ? "status ok" : "status bad");
     } else {
       set("check-result", "");
+      setClass("check-result", "status");
     }
 
     if (this.lastIssued) {
@@ -356,10 +368,14 @@ export class ActingForPage {
         "issue-result",
         `Signed in this browser: ${this.lastIssued.id}. Key ${this.lastIssued.principalFingerprint}. Valid until ${this.lastIssued.expires}.`,
       );
+      setClass("issue-result", "status ok");
     } else {
       set("issued-json", "");
       set("issue-result", "");
+      setClass("issue-result", "status");
     }
+    show("issued-wrap", Boolean(this.lastIssued));
+    show("revoke-button", this.myMandates.length > 0);
 
     if (this.myMandates.length) {
       set(

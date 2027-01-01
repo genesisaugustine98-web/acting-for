@@ -44,6 +44,7 @@ export class AssistantMount {
       if (!needsKey) {
         AssistantMount.greet();
       }
+      AssistantMount.wireChips();
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
@@ -63,6 +64,21 @@ export class AssistantMount {
     return !engine.mockLLM
       && !engine.publisherFundedLLM
       && (!engine.byokKey || engine.byokKey === "demo");
+  }
+
+  /** Make the example chips above the chat send their question once the runtime is up. */
+  static wireChips() {
+    for (const chip of document.querySelectorAll(".prompt-chips .chip")) {
+      chip.addEventListener("click", () => {
+        const input = document.querySelector("#ns-input");
+        const send = document.querySelector("#ns-send");
+        if (!input || !send) return;
+        input.value = chip.dataset.prompt || chip.textContent || "";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        send.click();
+        input.focus();
+      });
+    }
   }
 
   /** Replace the runtime's general first chat message with GREETING. */
