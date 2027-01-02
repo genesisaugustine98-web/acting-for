@@ -25,6 +25,11 @@ The build record is public in this repo's commit history and in the evidence pac
 
 The product and brand are **Mandate**. The repository path, GitHub Pages path, network id, document types (`acting-for/mandate`), tool names and proxy worker name keep the older `acting-for` / `acting_for` identifiers so existing links, signatures, partner calls and deployments keep working. The historical signed case record also keeps its original title as evidence. Those are compatibility identifiers, not the product name.
 
+## Brand assets
+
+- `brand/mandate-logo.svg` and `brand/mandate-logo-1024.png` — the square Mandate lockup used as the Devpost thumbnail.
+- `brand/mandate-mark.svg` and `favicon.svg` — the rounded M-and-seal tile used in the site header and favicon.
+
 ## What you can do here
 
 - **Check a mandate.** Paste one, or pick a sample (valid, expired, tampered, delegated, delegated-widened, instruction-bound, instruction-drift, or the real case). Code checks the ECDSA P-256 signature, the dates, the scope, the revocation list, trust anchors, delegation attenuation and instruction drift. Try to forge the real case with the page buttons. The model only explains; it never decides validity.

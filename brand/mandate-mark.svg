@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Mandate">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#274a77"/>
+      <stop offset="1" stop-color="#172f4d"/>
+    </linearGradient>
+    <radialGradient id="seal" cx="0.35" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#cf5a3c"/>
+      <stop offset="1" stop-color="#a33c24"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#tile)"/>
+  <path d="M158 336V214q0-8 9-8 5 0 8 4l81 96 81-96q3-4 8-4 9 0 9 8v122" fill="none" stroke="#ffffff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="376" cy="356" r="78" fill="#172f4d"/>
+  <circle cx="376" cy="356" r="70" fill="url(#seal)"/>
+  <circle cx="376" cy="356" r="56" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="5"/>
+  <path d="M346 357l20 20 40-43" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
