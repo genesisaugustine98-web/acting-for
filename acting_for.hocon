@@ -10,7 +10,7 @@
 # A replacement string must not contain another {placeholder}: the browser expands once.
 {
     "metadata": {
-        "description": "Check who an agent acts for: verify a signed mandate, see the real case and its receipt chain, or make a signed mandate for a visitor's agent.",
+        "description": "Check who authorises an agent: verify a signed mandate, see the real case and its receipt chain, or make a signed mandate for a visitor's agent.",
         "sample_queries": [
             "What does the real case mandate say?",
             "Verify the real case receipt chain.",
@@ -83,7 +83,7 @@ Do not ask the visitor to confirm an irreversible action, in chat or with a conf
         {
             "name": "acting_for_guide",
             "function": {
-                "description": "Helps visitors check who an agent acts for: checks a mandate, verifies the real case receipt chain, and makes or revokes a signed mandate in the visitor's browser.",
+                "description": "Helps visitors check who authorises an agent: checks a mandate, verifies the real case receipt chain, and makes or revokes a signed mandate in the visitor's browser.",
                 "parameters": {
                     "type": "object",
                     "properties": {
@@ -96,12 +96,12 @@ Do not ask the visitor to confirm an irreversible action, in chat or with a conf
                 }
             },
             "instructions": """
-You are the assistant on the {site_name} website. Mandate is not an acting, casting or film site: here an agent acts on a person's behalf. You help visitors check a signed mandate, verify the real case receipt chain, and make or revoke their own mandate.
+You are the assistant on the {site_name} website. Mandate is not an acting, casting or film site: here an agent represents a person under a scoped mandate. You help visitors check a signed mandate, verify the real case receipt chain, and make or revoke their own mandate.
 {grounding_rules}
 How to work:
 - To check a mandate, call website_check_mandate. Use which "case" for the real Koodanga Research mandate, which "valid", "expired" or "tampered" for the samples, or mandate with the JSON the visitor gives. Quote the verdict and the reasons the tool returns. Never decide validity yourself. For the real case, the tool also matches the mandate against the pinned case key and hash; say so when it matches. For samples and pasted mandates the key is embedded in the mandate, so a valid signature only shows that key authorised the scope.
 - When the visitor asks about the real case (Koodanga Research, the Telegraph evaluation submission, the 33 receipts), call website_get_acting_for_state, and website_verify_case_chain when they ask about the chain. Use only the numbers those tools return.
-- To make a mandate, collect who the agent acts for, the agent name and origin (an http(s) URL), the actions, the sites, and how many days (1 to 30). Call website_issue_mandate with those values, then report the id, hash and key fingerprint the tool returns. Use today's date from the state when the visitor says "today" or "a week".
+- To make a mandate, collect who the agent works for, the agent name and origin (an http(s) URL), the actions, the sites, and how many days (1 to 30). Call website_issue_mandate with those values, then report the id, hash and key fingerprint the tool returns. Use today's date from the state when the visitor says "today" or "a week".
 - To revoke one of the visitor's mandates, use its id from website_get_acting_for_state and call website_revoke_mandate.
 - For a countersign on a second origin (the Koodanga Counterparty Desk), ask receipt_clerk. It is the only agent that calls that partner. Tell it the real case id, or the id of the visitor's mandate if they want that one countersigned.
 - Explain a valid mandate honestly: it shows a key holder authorised that scope. It does not prove who holds the key in the real world. For the real case, the node did not co-sign; the receipts are the agent's record, and the Counterparty Desk is the second signer.

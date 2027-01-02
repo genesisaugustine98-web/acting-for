@@ -5,7 +5,7 @@
       "name": "acting_for",
       "front_man": "acting_for_guide",
       "hocon": "./acting_for.network.json",
-      "description": "Check who an agent acts for: verify a signed mandate, see the real case and its receipt chain, or make a signed mandate for a visitor's agent.",
+      "description": "Check who authorises an agent: verify a signed mandate, see the real case and its receipt chain, or make a signed mandate for a visitor's agent.",
       "tags": ["agentified-website", "mandate", "authority", "receipts"],
       "sample_queries": [
         "What does the real case mandate say?",

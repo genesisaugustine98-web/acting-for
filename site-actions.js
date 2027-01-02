@@ -92,7 +92,7 @@ class SiteActions {
         additionalProperties: false,
         required: ["label", "agentLabel", "agentOrigin", "actions", "sites", "days"],
         properties: {
-          label: { type: "string", minLength: 1, maxLength: 80, description: "Who the agent acts for, as the visitor said it." },
+          label: { type: "string", minLength: 1, maxLength: 80, description: "Who the agent works for, as the visitor said it." },
           agentLabel: { type: "string", minLength: 1, maxLength: 80, description: "The agent's name." },
           agentOrigin: { type: "string", minLength: 1, maxLength: 200, description: "The agent's origin, an http(s) URL." },
           actions: { type: "string", minLength: 1, maxLength: 500, description: "Actions the agent may do, separated by commas." },

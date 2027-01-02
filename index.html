@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://acting-for-llm-proxy.koodangacore.workers.dev https://genesisaugustine98-web.github.io https://cdn.jsdelivr.net https://api.groq.com https://generativelanguage.googleapis.com https://openrouter.ai https://api.openai.com https://api.anthropic.com https://api.otari.ai https://eu.api.otari.ai https://tiktoken.pages.dev; frame-src 'self' https://cdn.jsdelivr.net; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Mandate — who does this agent act for?</title>
-  <meta name="description" content="A signed mandate and a checkable receipt for agents that act for people. Check a mandate, see a real 8,009-row operation, or issue your own.">
+  <title>Mandate — who authorises this agent?</title>
+  <meta name="description" content="A signed mandate and a checkable receipt for agents that work for people. Check a mandate, see a real 8,009-row operation, or issue your own.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="agent-manifest" href="agent-manifest.json">
   <link rel="stylesheet" href="styles.css">
@@ -34,9 +34,9 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="kicker">A signed mandate and a checkable receipt for agents that act for people</p>
-        <h1 id="hero-title">Who does this agent <em>act for?</em></h1>
-        <p class="lede">A website's assistant can act for you at another site. Today the other site gets a consent card and a name. Mandate gives both sides a signed answer: who the agent acts for, what it may do, and what it did.</p>
+        <p class="kicker">A signed mandate and a checkable receipt for agents that work for people</p>
+        <h1 id="hero-title">Who authorises this <em>agent?</em></h1>
+        <p class="lede">A website's assistant can work for you at another site. Today the other site gets a consent card and a name. Mandate gives both sides a signed answer: who authorises the agent, what it may do, and what it did.</p>
         <p class="hero-note">Code checks the signature, the scope and the dates. The model only explains. You can chat without a key: this site pays for a free model with limits. Or add your own key in the settings; your key stays in your browser.</p>
         <div class="hero-actions">
           <a class="button" href="#case">See the real case</a>
@@ -47,7 +47,7 @@
       <figure class="hero-flow" aria-labelledby="flow-caption">
         <figcaption id="flow-caption">How a mandate travels</figcaption>
         <ol>
-          <li><span class="step-num" aria-hidden="true">1</span><div><strong>Principal signs</strong><span>Who the agent acts for</span></div></li>
+          <li><span class="step-num" aria-hidden="true">1</span><div><strong>Principal signs</strong><span>Who authorises the agent</span></div></li>
           <li><span class="step-num" aria-hidden="true">2</span><div><strong>Scoped mandate</strong><span>Actions, sites and dates</span></div></li>
           <li><span class="step-num" aria-hidden="true">3</span><div><strong>Agent acts</strong><span>Every batch leaves a receipt</span></div></li>
           <li><span class="step-num" aria-hidden="true">4</span><div><strong>Receipt checked</strong><span>Hash chain verified in the browser</span></div></li>
@@ -127,10 +127,10 @@
 
     <section id="issue" class="card" aria-labelledby="issue-title">
       <h2 id="issue-title">Issue a mandate</h2>
-      <p>Make a signed permission slip for an agent that acts for you. The private key is made in this browser and never leaves it. The mandate says which agent, which actions, which sites and how long.</p>
+      <p>Make a signed permission slip for an agent that works for you. The private key is made in this browser and never leaves it. The mandate says which agent, which actions, which sites and how long.</p>
       <form id="issue-form" novalidate>
         <div class="form-grid">
-          <label for="issue-label">Who the agent acts for
+          <label for="issue-label">Who the agent works for
             <input id="issue-label" name="label" type="text" maxlength="80" required placeholder="e.g. Ada (sample visitor)">
           </label>
           <label for="issue-agent">Agent name
@@ -208,7 +208,7 @@ const result = await verifyMandate(mandateJson);
           <pre><code>https://cdn.jsdelivr.net/gh/genesisaugustine98-web/acting-for@main/partner/counterparty_desk</code></pre>
         </article>
       </div>
-      <p class="small">Format: a mandate is <code>acting-for/mandate</code> v1. A receipt is <code>acting-for/receipt</code> v1 with <code>prev</code> and <code>hash</code>. An acknowledgement is <code>acting-for/ack</code> v1. A permit is <code>acting-for/permit</code> v1; a revocation list is <code>acting-for/revocations</code> v1. Source and notes: <a href="https://github.com/genesisaugustine98-web/acting-for" target="_blank" rel="noopener">github.com/genesisaugustine98-web/acting-for</a>.</p>
+      <p class="small">The product is Mandate; the repository path, network id and document types keep the older <code>acting-for</code> / <code>acting_for</code> identifiers for compatibility. Format: a mandate is <code>acting-for/mandate</code> v1. A receipt is <code>acting-for/receipt</code> v1 with <code>prev</code> and <code>hash</code>. An acknowledgement is <code>acting-for/ack</code> v1. A permit is <code>acting-for/permit</code> v1; a revocation list is <code>acting-for/revocations</code> v1. Source and notes: <a href="https://github.com/genesisaugustine98-web/acting-for" target="_blank" rel="noopener">github.com/genesisaugustine98-web/acting-for</a>.</p>
       <p class="small">
         Verify without trusting this site:
         <a href="https://github.com/genesisaugustine98-web/acting-for/blob/main/spec/canonicalization.md" target="_blank" rel="noopener">canonicalisation spec</a> ·

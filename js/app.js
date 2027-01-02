@@ -306,7 +306,7 @@ export class ActingForPage {
     const sites = splitList(args?.sites);
     const days = Number(args?.days);
     if (principalLabel.length < 1 || principalLabel.length > 80) {
-      return { ok: false, field: "label", reason: "Who the agent acts for must be 1 to 80 characters." };
+      return { ok: false, field: "label", reason: "Who the agent works for must be 1 to 80 characters." };
     }
     if (agentLabel.length < 1 || agentLabel.length > 80) {
       return { ok: false, field: "agentLabel", reason: "The agent name must be 1 to 80 characters." };

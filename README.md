@@ -1,8 +1,8 @@
 # Mandate
 
-A signed mandate and a checkable receipt, for agents that act for people.
+A signed mandate and a checkable receipt, for agents that work for people.
 
-A website's assistant can act for you at another site. Today the other site gets a consent card and a name. Mandate gives both sides a signed answer: **who the agent acts for, what it may do, and what it did.**
+A website's assistant can work for you at another site. Today the other site gets a consent card and a name. Mandate gives both sides a signed answer: **who authorises the agent, what it may do, and what it did.**
 
 Technical names keep the original `acting_for` / `acting-for` identifiers for compatibility: the network name, the `acting-for/mandate` format, the repo and page path, and the proxy URL do not change.
 
@@ -20,6 +20,10 @@ Mandate was built by **Genesis Koodanga Augustine**, founder of **Genesis Univer
 - Phone and WhatsApp: +234 912 435 2286 (<https://wa.me/2349124352286>)
 
 The build record is public in this repo's commit history and in the evidence pack below.
+
+## Name and technical identifiers
+
+The product and brand are **Mandate**. The repository path, GitHub Pages path, network id, document types (`acting-for/mandate`), tool names and proxy worker name keep the older `acting-for` / `acting_for` identifiers so existing links, signatures, partner calls and deployments keep working. The historical signed case record also keeps its original title as evidence. Those are compatibility identifiers, not the product name.
 
 ## What you can do here
 
